@@ -4,6 +4,7 @@ import { buildDocument, fakeEnv } from '../helpers/fake-dom.js';
 import { detect as detectOverlay, mitigate as mitigateOverlay } from '../../src/userscript/handlers/overlay.js';
 import { detect as detectPopup, mitigate as mitigatePopup, MAX_REMOVALS_PER_PASS } from '../../src/userscript/handlers/popup.js';
 import { detect as detectVideo, mitigate as mitigateVideo } from '../../src/userscript/handlers/video.js';
+import { detect as detectBait, mitigate as mitigateBait } from '../../src/userscript/handlers/bait.js';
 import { createController } from '../../src/userscript/main.js';
 
 test('overlay handler removes the overlay, keeps content and unlocks scroll', () => {
@@ -68,6 +69,35 @@ test('video handler removes overlays but never the player or video element', () 
   assert.equal(document.getElementById('warning'), null);
   assert.ok(document.getElementById('player'));
   assert.ok(document.getElementById('video'));
+});
+
+test('bait handler makes zero-size bait elements measurable', () => {
+  const document = buildDocument([{ tag: 'div', id: 'adsbox', classes: ['adsbox'] }]);
+  const env = fakeEnv(document);
+  const bait = document.getElementById('adsbox');
+
+  assert.equal(bait.offsetHeight, 0);
+  const found = detectBait(env);
+  assert.equal(found.length, 1);
+
+  mitigateBait(found);
+  assert.ok(bait.offsetHeight > 0);
+  assert.ok(bait.offsetWidth > 0);
+  // A second scan sees a measurable element and leaves it alone.
+  assert.equal(detectBait(env).length, 0);
+});
+
+test('bait neutralization is opt-in', () => {
+  const off = buildDocument([{ tag: 'div', id: 'adsbox', classes: ['adsbox'] }]);
+  createController(fakeEnv(off)).start();
+  assert.equal(off.getElementById('adsbox').offsetHeight, 0);
+
+  const on = buildDocument([{ tag: 'div', id: 'adsbox', classes: ['adsbox'] }]);
+  const env = fakeEnv(on, {
+    storage: { 'aak-continued:settings': JSON.stringify({ handlers: { bait: true } }) },
+  });
+  createController(env).start();
+  assert.ok(on.getElementById('adsbox').offsetHeight > 0);
 });
 
 test('controller scans once and observes mutations', () => {

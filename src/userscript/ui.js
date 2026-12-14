@@ -84,7 +84,12 @@ export function openSettings(env, { onSave } = {}) {
   const legend = document.createElement('legend');
   legend.textContent = 'Handlers';
   handlers.appendChild(legend);
-  const handlerLabels = { overlay: 'Overlays and scroll lock', popup: 'Popups and banners', video: 'Video player warnings' };
+  const handlerLabels = {
+    overlay: 'Overlays and scroll lock',
+    popup: 'Popups and banners',
+    video: 'Video player warnings',
+    bait: 'Bait-element neutralization (experimental)',
+  };
   for (const [id, label] of Object.entries(handlerLabels)) {
     handlers.appendChild(
       checkbox(document, label, draft.handlers[id] !== false, (value) => { draft.handlers[id] = value; }),

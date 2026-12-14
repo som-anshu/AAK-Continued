@@ -163,11 +163,13 @@ if (typeof window !== 'undefined' && window.document && !window.__AAK_CONTINUED_
   const { meta: overlayMeta, detect: detectOverlay, mitigate: mitigateOverlay, cleanup: cleanupOverlay } = __require("userscript/handlers/overlay.js");
 const { meta: popupMeta, detect: detectPopup, mitigate: mitigatePopup, cleanup: cleanupPopup } = __require("userscript/handlers/popup.js");
 const { meta: videoMeta, detect: detectVideo, mitigate: mitigateVideo, cleanup: cleanupVideo } = __require("userscript/handlers/video.js");
+const { meta: baitMeta, detect: detectBait, mitigate: mitigateBait, cleanup: cleanupBait } = __require("userscript/handlers/bait.js");
 
 const handlers = [
   { meta: overlayMeta, detect: detectOverlay, mitigate: mitigateOverlay, cleanup: cleanupOverlay },
   { meta: popupMeta, detect: detectPopup, mitigate: mitigatePopup, cleanup: cleanupPopup },
   { meta: videoMeta, detect: detectVideo, mitigate: mitigateVideo, cleanup: cleanupVideo },
+  { meta: baitMeta, detect: detectBait, mitigate: mitigateBait, cleanup: cleanupBait },
 ];
 
   exports["handlers"] = handlers;
@@ -523,6 +525,113 @@ function cleanup(state) {
   exports["cleanup"] = cleanup;
   };
 
+  __defs["userscript/handlers/bait.js"] = function (module, exports, __require) {
+  /**
+ * Bait-element neutralization (opt-in, experimental).
+ *
+ * Anti-adblock scripts inject fake ad containers (e.g. `.adsbox`) and conclude
+ * a blocker is active when the element has zero dimensions. This handler keeps
+ * known bait containers measurable without showing anything.
+ *
+ * It is disabled by default: touching elements that may be real ad slots can
+ * affect layout, so the user must enable it in settings.
+ */
+
+const meta = {
+  id: 'bait',
+  domains: ['*'],
+  description: 'Keeps known ad-bait elements measurable so bait-based detection does not fire.',
+};
+
+const BAIT_SELECTORS = [
+  '.adsbox',
+  '.ad-banner',
+  '.ad-container',
+  '#ad-container',
+  '#banner-ad',
+  '.adsbygoogle',
+  '[id^="div-gpt-ad"]',
+  '.ad-slot',
+  '.ad-placeholder',
+];
+
+const BAIT_STYLE = {
+  display: 'block',
+  position: 'absolute',
+  left: '-9999px',
+  top: '-9999px',
+  width: '1px',
+  height: '1px',
+  'min-width': '1px',
+  'min-height': '1px',
+  visibility: 'hidden',
+  'pointer-events': 'none',
+};
+
+function setStyle(element, property, value) {
+  if (!element?.style) return false;
+  try {
+    if (typeof element.style.setProperty === 'function') {
+      element.style.setProperty(property, value, 'important');
+      return true;
+    }
+    const key = property.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    element.style[key] = value;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function detect(env) {
+  const document = env?.document;
+  if (!document?.querySelectorAll) return [];
+  const seen = new Set();
+  const found = [];
+
+  for (const selector of BAIT_SELECTORS) {
+    let elements = [];
+    try {
+      elements = document.querySelectorAll(selector);
+    } catch {
+      continue;
+    }
+    for (const element of elements) {
+      if (seen.has(element)) continue;
+      seen.add(element);
+      // Only touch elements that already look blocked/hidden.
+      const height = Number(element.offsetHeight ?? 0);
+      const width = Number(element.offsetWidth ?? 0);
+      if (height > 0 && width > 0) continue;
+      found.push({ element, selector });
+    }
+  }
+  return found;
+}
+
+function mitigate(found) {
+  const actions = [];
+  for (const { element, selector } of found) {
+    let changed = false;
+    for (const [property, value] of Object.entries(BAIT_STYLE)) {
+      changed = setStyle(element, property, value) || changed;
+    }
+    if (changed) actions.push({ action: 'neutralize-bait', selector });
+  }
+  return actions;
+}
+
+function cleanup(state) {
+  return state ?? null;
+}
+
+  exports["meta"] = meta;
+  exports["BAIT_SELECTORS"] = BAIT_SELECTORS;
+  exports["detect"] = detect;
+  exports["mitigate"] = mitigate;
+  exports["cleanup"] = cleanup;
+  };
+
   __defs["userscript/settings.js"] = function (module, exports, __require) {
   /**
  * Userscript settings.
@@ -537,7 +646,8 @@ const SETTINGS_KEY = 'aak-continued:settings';
 const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   debug: false,
-  handlers: Object.freeze({ overlay: true, popup: true, video: true }),
+  // Bait neutralization is opt-in: it touches elements that may be real ad slots.
+  handlers: Object.freeze({ overlay: true, popup: true, video: true, bait: false }),
 });
 
 /* global GM_getValue, GM_setValue */
@@ -710,7 +820,12 @@ function openSettings(env, { onSave } = {}) {
   const legend = document.createElement('legend');
   legend.textContent = 'Handlers';
   handlers.appendChild(legend);
-  const handlerLabels = { overlay: 'Overlays and scroll lock', popup: 'Popups and banners', video: 'Video player warnings' };
+  const handlerLabels = {
+    overlay: 'Overlays and scroll lock',
+    popup: 'Popups and banners',
+    video: 'Video player warnings',
+    bait: 'Bait-element neutralization (experimental)',
+  };
   for (const [id, label] of Object.entries(handlerLabels)) {
     handlers.appendChild(
       checkbox(document, label, draft.handlers[id] !== false, (value) => { draft.handlers[id] = value; }),

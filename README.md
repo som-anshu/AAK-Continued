@@ -15,7 +15,8 @@ is not affiliated with it.
   cosmetic filtering is not enough. It refuses to remove dialogs that look like
   authentication, payment, cookie-consent or privacy UI. It has a small settings
   panel (userscript menu, `Alt+Shift+A`, or `?aak_settings=1`) with per-handler
-  toggles and a debug switch.
+  toggles and a debug switch, including an opt-in, experimental handler that
+  keeps known bait elements measurable.
 - It does **not** bypass paywalls, DRM, authentication, subscriptions or access
   controls. It does not block general ads itself; use it alongside your normal
   ad blocker.
@@ -109,8 +110,9 @@ Optional browser tests (userscript only): install Playwright and Firefox, then
 
 ## Known limitations
 
-- The bait-element check itself is not prevented; only the resulting overlay is
-  mitigated.
+- Bait-based detection is only neutralized when the opt-in bait handler is
+  enabled, and only for known bait selectors; the resulting overlay is mitigated
+  by default. See `research/DETECTION_METHODS.md` for what is and is not solvable.
 - Scriptlet rules are experimental only.
 - The userscript may skip a genuine anti-adblock dialog whose name looks like
   auth/payment/consent UI (a deliberate false negative).

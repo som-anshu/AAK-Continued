@@ -11,7 +11,8 @@ export const SETTINGS_KEY = 'aak-continued:settings';
 export const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   debug: false,
-  handlers: Object.freeze({ overlay: true, popup: true, video: true }),
+  // Bait neutralization is opt-in: it touches elements that may be real ad slots.
+  handlers: Object.freeze({ overlay: true, popup: true, video: true, bait: false }),
 });
 
 /* global GM_getValue, GM_setValue */

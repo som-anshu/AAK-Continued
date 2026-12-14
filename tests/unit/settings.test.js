@@ -8,14 +8,14 @@ test('defaults when nothing is stored', () => {
   assert.deepEqual(settings, {
     enabled: true,
     debug: false,
-    handlers: { overlay: true, popup: true, video: true },
+    handlers: { overlay: true, popup: true, video: true, bait: false },
   });
 });
 
 test('round-trips through storage', () => {
   const storage = {};
   const env = fakeEnv({}, { storage });
-  saveSettings(env, { enabled: false, debug: true, handlers: { overlay: true, popup: false, video: true } });
+  saveSettings(env, { enabled: false, debug: true, handlers: { overlay: true, popup: false, video: true, bait: true } });
   assert.ok(storage[SETTINGS_KEY]);
   const loaded = loadSettings(env);
   assert.equal(loaded.enabled, false);
@@ -26,7 +26,7 @@ test('round-trips through storage', () => {
 test('merges partial saved handler maps with defaults', () => {
   const env = fakeEnv({}, { storage: { [SETTINGS_KEY]: JSON.stringify({ handlers: { video: false } }) } });
   const settings = loadSettings(env);
-  assert.deepEqual(settings.handlers, { overlay: true, popup: true, video: false });
+  assert.deepEqual(settings.handlers, { overlay: true, popup: true, video: false, bait: false });
 });
 
 test('honors legacy kill-switch and debug flags', () => {

@@ -18,6 +18,16 @@ export class FakeElement {
     return this.classes.join(' ');
   }
 
+  get offsetHeight() {
+    const value = parseInt(this.style.height ?? this.style.minHeight ?? '0', 10);
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  get offsetWidth() {
+    const value = parseInt(this.style.width ?? this.style.minWidth ?? '0', 10);
+    return Number.isFinite(value) ? value : 0;
+  }
+
   getAttribute(name) {
     if (name === 'class') return this.className;
     if (name === 'id') return this.id;
