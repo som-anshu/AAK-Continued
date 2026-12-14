@@ -37,7 +37,14 @@ anti-adblock interference only.
 
 ## Installation
 
-### 1. uBlock Origin filter lists
+### Easiest: the one-click install page
+
+Once published, open **https://som-anshu.github.io/AAK-Continued/** (source:
+`site/index.html`). Tick the lists you want, click **Add to uBO**, and optionally
+install the userscript. The page has no analytics and stores your choices
+locally only.
+
+### Manual: uBlock Origin filter lists
 
 In uBlock Origin: **Dashboard → Filter lists → Import…**, paste the subscription
 URLs you want, then **Apply changes**.
@@ -67,6 +74,12 @@ uBlock Origin's **Import from file** feature.
 2. Open `userscripts/aak-continued.user.js` and install it.
 
 The userscript is **optional**: the filter lists work without it.
+
+After installing it, open **AAK-Continued settings** from the userscript menu or
+press **Alt+Shift+A** to toggle the enabled state, individual handlers (overlay,
+popup, video) and debug logging. Settings are stored via the userscript
+manager's `GM_getValue`/`GM_setValue` (falling back to `localStorage`). Only
+these three grants are used: no network access, no `unsafeWindow`.
 
 ### Kill switch and debugging
 

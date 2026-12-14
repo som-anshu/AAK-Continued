@@ -26,8 +26,10 @@ days. Credit is given unless you ask to stay anonymous.
 ## Security design of this project
 
 - No telemetry, analytics, advertising or tracking.
-- The userscript uses `@grant none`, has no `@require`, and executes no remote
-  code.
+- The userscript grants only `GM_getValue`, `GM_setValue` and
+  `GM_registerMenuCommand` (settings and a menu entry), with a `localStorage`
+  fallback. It has no `@require`, no `GM_xmlhttpRequest`, no `unsafeWindow`, and
+  executes no remote code.
 - The userscript never reads or transmits browsing history, credentials or page
   content.
 - It removes only elements matching narrow anti-adblock signatures and refuses

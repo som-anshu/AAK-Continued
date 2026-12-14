@@ -20,13 +20,19 @@ A complete, registry-driven repository at `~/Desktop/AAK-Continued`:
   `userscripts/aak-continued.user.js`): modular overlay, popup and video
   handlers with domain matching, detection, mitigation, cleanup, contained
   errors, protected-dialog guard, scroll unlock, kill switch, debug controls,
-  debounced MutationObserver scan and a pass limit. `@grant none`, no remote
-  code.
+  debounced MutationObserver scan and a pass limit. Grants only
+  `GM_getValue`, `GM_setValue` and `GM_registerMenuCommand` (settings/menu),
+  with a localStorage fallback and no remote code.
+- **Settings UX**: a shadow-DOM settings panel reachable from the userscript
+  menu, `Alt+Shift+A` or `?aak_settings=1`, with enabled/handler/debug toggles.
+- **One-click install page** (`site/index.html`, published at the Pages root):
+  click-to-subscribe links, per-list copy buttons, a setup URL box, and
+  preferences stored locally only.
 - **Tooling** (`scripts/`): build (with `--check` for CI), validate, deduplicate,
   metadata, overlap check against upstream lists, DNS domain audit, release
   packaging with checksums and notes, optional live-site probe.
-- **Tests**: unit, simulation/integration and regression suites (72 tests total:
-  71 pass, 1 skipped because Playwright is not installed). An end-to-end test
+- **Tests**: unit, simulation/integration and regression suites (88 tests total:
+  87 pass, 1 skipped because Playwright is not installed). An end-to-end test
   executes the built userscript artifact in a DOM-like VM context.
 - **CI/CD** (`.github/workflows/`): pull-request validation, scheduled
   maintenance (source availability + upstream overlap report), tag release with
@@ -81,7 +87,7 @@ pages were unreachable (`fetch failed`), so they are reported `BLOCKED`, not
 
 Command: `node --test tests/unit tests/integration tests/regression`
 
-- 72 tests, 71 pass, 0 fail, 1 skipped.
+- 88 tests, 87 pass, 0 fail, 1 skipped.
 - Skipped: Playwright Firefox browser test (Playwright not installed).
 - Also run successfully:
   - `node scripts/build.js --check` - all generated files up to date.
@@ -114,8 +120,9 @@ fake DOM. They do **not** validate uBlock Origin behavior in a real browser.
 - The bait-element check itself is not prevented, only the resulting overlay is
   mitigated.
 - Exact-rule overlap checking does not detect semantic duplicates.
-- The subscription URLs in the README require the project to be published to
-  GitHub Pages first.
+- The subscription URLs and install page require the project to be published to
+  GitHub Pages first (the page depends on JavaScript for the interactive list
+  builder; the filter URLs are still printed in the page source).
 
 ## Remaining work
 

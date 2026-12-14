@@ -15,6 +15,11 @@ Keep a Changelog and the project uses Semantic Versioning.
 - Validation, deduplication, metadata generation and overlap checking scripts.
 - Optional userscript with modular overlay, popup and video handlers, a kill
   switch, debug controls, pass limits and contained error handling.
+- Userscript settings panel (menu command, `Alt+Shift+A`, or
+  `?aak_settings=1`) with per-handler toggles, debug mode and persisted
+  GM/local storage.
+- One-click install page (`site/index.html`) with click-to-subscribe links,
+  per-list copy buttons, a "your setup" URL box and locally stored preferences.
 - Zero-dependency test suite: parser, validator, deduplicator, generator,
   metadata, domain matching, selector simulation, bundler, userscript handlers
   and fixture-driven integration tests.
