@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to AAK-Continued are documented here. The format follows
+Keep a Changelog and the project uses Semantic Versioning.
+
+## [0.1.0] - 2026-12-14
+
+### Added
+
+- Initial registry (`registry/rules.json`) as the single source of truth for
+  managed rules, with provenance, risk, status, fixture and verification date.
+- Filter generation for seven independently subscribable uBlock Origin lists:
+  core, anti-adblock, anti-adblock-overlays, anti-adblock-popups, video-player,
+  cosmetic and experimental.
+- Validation, deduplication, metadata generation and overlap checking scripts.
+- Optional userscript with modular overlay, popup and video handlers, a kill
+  switch, debug controls, pass limits and contained error handling.
+- Zero-dependency test suite: parser, validator, deduplicator, generator,
+  metadata, domain matching, selector simulation, bundler, userscript handlers
+  and fixture-driven integration tests.
+- Controlled HTML fixtures for basic, delayed, MutationObserver, bait, CSS, JS,
+  repeated popup, banner, video, SPA and false-positive (modal, auth, consent)
+  scenarios.
+- Optional Playwright Firefox integration test (skipped when Playwright is not
+  installed) and an optional live-site probe.
+- GitHub Actions for pull-request validation, scheduled maintenance and
+  releases.
+
+### Preserved from historical AAK
+
+- Three legacy cosmetic rules (`###adbuddy-overlay`,
+  `###adbuddy-no-adb-container`, `##.deadblocker-header-bar`) kept in the
+  experimental list with CC BY-SA 4.0 provenance and no promotion without a
+  reproducible fixture.
+
+### Rejected
+
+- Ad-network whitelist exceptions, 2015-era script URL blocks and broad
+  substring selectors. See `research/RULE_PROVENANCE.md`.
+
+### Known limitations
+
+- Rules are verified against controlled fixtures only; no live website has been
+  verified in this environment. uBlock Origin itself is not loaded in CI.
