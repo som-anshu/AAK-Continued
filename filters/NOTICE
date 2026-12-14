@@ -1,0 +1,29 @@
+AAK-Continued filter lists
+==========================
+
+Copyright (c) 2026 AAK-Continued contributors.
+
+The filter lists in this directory are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0), matching the
+license of the original Anti-Adblock Killer filter list from which some rules
+are adapted.
+
+You are free to share and adapt the material for any purpose, provided you give
+appropriate credit and distribute your contributions under the same license.
+
+Full license: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution
+-----------
+
+- Anti-Adblock Killer, Copyright (c) 2015 Reek <https://github.com/reek/anti-adblock-killer>,
+  licensed CC BY-SA 4.0. Rules marked with source `aak-original` in
+  registry/rules.json are adapted from this project.
+- Fuck Fuckadblock <https://github.com/bogachenkove/fuckfuckadblock>, MIT
+  licensed. No rule is currently adapted from it, but it was reviewed during
+  research.
+- AAK-Cont <https://gitlab.com/xuhaiyang1234/AAK-Cont>, GPL-3.0. Consulted for
+  architecture and userscript ideas.
+
+The build tooling, userscript and other source code in this repository are
+licensed GPL-3.0-only; see ../LICENSE.

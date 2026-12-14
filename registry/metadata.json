@@ -1,0 +1,50 @@
+{
+  "version": "0.1.0",
+  "total": 24,
+  "emitted": 21,
+  "byStatus": {
+    "experimental": 2,
+    "legacy-unverified": 3,
+    "rejected": 3,
+    "stable": 16
+  },
+  "byList": {
+    "anti-adblock": 6,
+    "anti-adblock-overlays": 5,
+    "anti-adblock-popups": 3,
+    "experimental": 8,
+    "video-player": 2
+  },
+  "byCategory": {
+    "anti-adblock-core": 5,
+    "anti-adblock-overlay": 7,
+    "anti-adblock-popup": 5,
+    "cosmetic-hardening": 1,
+    "network-hardening": 4,
+    "video-player": 2
+  },
+  "byType": {
+    "cosmetic": 18,
+    "exception": 2,
+    "network": 3,
+    "scriptlet": 1
+  },
+  "bySource": {
+    "aak-original": 5,
+    "independent-research": 19
+  },
+  "byRisk": {
+    "high": 2,
+    "low": 14,
+    "medium": 8
+  },
+  "byDomain": {
+    "*": 23,
+    "blockadblock.com": 1
+  },
+  "specificDomains": [
+    "blockadblock.com"
+  ],
+  "oldestLastVerified": "2026-12-14",
+  "newestLastVerified": "2026-12-14"
+}
