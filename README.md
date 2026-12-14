@@ -43,10 +43,12 @@ Compared with the historical Anti-Adblock Killer list:
 - **Not copied:** no historical repository was imported wholesale. Details are
   in `research/RULE_PROVENANCE.md`.
 
-## Using it locally
+## Installation
 
-There is no subscription service assumed by this project. The files are used
-from disk:
+The click-and-add helper page is `site/index.html`. Open it directly, or use
+the existing deployment at
+https://som-anshu.github.io/AAK-Continued/ (it only builds URLs; hosting is
+optional). The files can also be used from disk:
 
 ### uBlock Origin
 
@@ -62,8 +64,8 @@ from disk:
    the file into the browser.
 3. Open its menu → **AAK-Continued settings** (or press `Alt+Shift+A`).
 
-A static helper page (`site/index.html`) can assemble subscription URLs if the
-files are ever hosted somewhere; it is not required to use the project.
+The helper page is convenient but not required: subscribing to the raw list
+URLs or importing the files both work.
 
 ## Repository layout
 
