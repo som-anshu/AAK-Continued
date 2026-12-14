@@ -18,7 +18,7 @@ jobs:
           node-version: 22
       - run: node scripts/build.js --check
       - run: node scripts/validate.js
-      - run: node --test tests/unit tests/integration tests/regression
+      - run: node --test tests/unit/*.test.js tests/integration/*.test.js tests/regression/*.test.js
 
   upstream:
     runs-on: ubuntu-latest

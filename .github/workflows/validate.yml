@@ -24,4 +24,4 @@ jobs:
       - name: Detect duplicate rules
         run: node scripts/deduplicate.js --strict
       - name: Unit, integration and regression tests
-        run: node --test tests/unit tests/integration tests/regression
+        run: node --test tests/unit/*.test.js tests/integration/*.test.js tests/regression/*.test.js
