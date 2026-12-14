@@ -81,7 +81,7 @@
       <div class="step"><span class="num">1</span><h2 id="step1">Add filters to uBlock Origin</h2></div>
       <p class="lead">Pick the lists you want (the recommended ones are already selected), then click <strong>Add to uBO</strong>.</p>
       <div id="lists"></div>
-      <p class="note"><strong>Nothing happened?</strong> In the page that opens, click the blue <strong>Subscribe</strong> button from uBlock Origin. Or right-click an "Add to uBO" button and choose <em>uBlock Origin → Subscribe to filter list</em>. If you prefer manual setup, copy the URL and use the box below.</p>
+      <p class="note"><strong>How "Add to uBO" works:</strong> it copies the list URL. In uBlock Origin open <strong>Dashboard → Filter lists → Import…</strong>, paste it (one URL per line), then click <strong>Apply changes</strong>. Left-clicking a subscribe link only works in some setups; if you prefer it, right-click the <em>Subscribe link</em> and choose <em>uBlock Origin → Subscribe to filter list</em>.</p>
       <p class="note"><strong>Also recommended:</strong> enable <em>uBlock filters - Annoyances</em> in uBlock Origin. It ships with the extension and complements these lists.</p>
     </section>
 
@@ -238,17 +238,26 @@
           var actions = document.createElement('div');
           actions.className = 'row-actions';
 
-          var add = document.createElement('a');
-          add.className = 'btn primary';
+          var add = document.createElement('button');
+          add.className = 'primary';
           add.textContent = 'Add to uBO';
-          add.href = subscribeUrl(list);
-          add.rel = 'noopener';
+          add.addEventListener('click', function () {
+            copyText(urlFor(list), 'URL copied. uBO: Dashboard → Filter lists → Import… → paste → Apply changes.');
+          });
+
+          var subscribe = document.createElement('a');
+          subscribe.className = 'btn ghost';
+          subscribe.textContent = 'Subscribe link';
+          subscribe.href = subscribeUrl(list);
+          subscribe.rel = 'noopener';
+          subscribe.title = 'Right-click and choose uBlock Origin → Subscribe to filter list';
 
           var copy = document.createElement('button');
           copy.textContent = 'Copy URL';
           copy.addEventListener('click', function () { copyText(urlFor(list)); });
 
           actions.appendChild(add);
+          actions.appendChild(subscribe);
           actions.appendChild(copy);
 
           row.appendChild(check);
@@ -267,10 +276,11 @@
         document.getElementById('opt-remember').checked = state.remember;
       }
 
-      function copyText(text) {
+      function copyText(text, successMessage) {
         if (!text) { toast('Nothing selected'); return; }
+        var done = function () { toast(successMessage || 'Copied'); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { toast('Copied'); }, fallback);
+          navigator.clipboard.writeText(text).then(done, fallback);
         } else {
           fallback();
         }
@@ -281,7 +291,7 @@
           area.style.opacity = '0';
           document.body.appendChild(area);
           area.select();
-          try { document.execCommand('copy'); toast('Copied'); } catch (error) { toast('Copy failed - select the text manually'); }
+          try { document.execCommand('copy'); done(); } catch (error) { toast('Copy failed - select the text manually'); }
           area.remove();
         }
       }
@@ -297,11 +307,11 @@
 
       document.getElementById('userscript-link').href = USERSCRIPT;
       document.getElementById('copy-all').addEventListener('click', function () {
-        copyText(document.getElementById('setup-urls').value);
+        copyText(document.getElementById('setup-urls').value, 'All URLs copied. Paste them in uBO: Filter lists → Import…');
       });
       document.getElementById('copy-first').addEventListener('click', function () {
         var recommended = LISTS.filter(function (list) { return list.recommended; }).map(urlFor).join('\n');
-        copyText(recommended);
+        copyText(recommended, 'Recommended URLs copied. Paste them in uBO: Filter lists → Import…');
       });
       document.getElementById('opt-experimental').addEventListener('change', function (event) {
         state.experimental = event.target.checked;

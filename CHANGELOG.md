@@ -3,6 +3,14 @@
 All notable changes to AAK-Continued are documented here. The format follows
 Keep a Changelog and the project uses Semantic Versioning.
 
+## [0.1.3] - 2026-12-14
+
+### Fixed
+
+- "Add to uBO" now copies the list URL and explains the uBO import steps,
+  instead of relying on uBO intercepting subscribe links (which only works in
+  some setups). A separate "Subscribe link" remains for right-click use.
+
 ## [0.1.2] - 2026-12-14
 
 ### Added
