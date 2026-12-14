@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AAK-Continued
 // @namespace    https://github.com/som-anshu/AAK-Continued
-// @version      0.1.1
+// @version      0.1.2
 // @description  Optional compatibility layer for anti-adblock cases declarative filters cannot handle
 // @author       AAK-Continued contributors
 // @license      GPL-3.0-only
@@ -195,6 +195,22 @@ const OVERLAY_SELECTORS = [
   '#blockadblock',
 ];
 
+/**
+ * Fallback for walls with no vendor-specific class names. A container is only
+ * considered when its own text carries a strong anti-adblock imperative, and
+ * the protected-dialog guard still runs before removal.
+ */
+const TEXT_CONTAINER_SELECTORS = [
+  '[role="dialog"]',
+  '[aria-modal="true"]',
+  '.modal',
+  '.overlay',
+  '.interstitial',
+  '.wall',
+];
+
+const TEXT_SIGNATURE = /(?:disable|turn off|remove|deactivate|whitelist)[^.]{0,60}ad ?block|ad ?block(?:er)? (?:was |is )?detected|adblock(?:ing)? (?:is )?not allowed/i;
+
 function detect(env) {
   const document = env?.document;
   if (!document?.querySelectorAll) return [];
@@ -213,6 +229,25 @@ function detect(env) {
       found.push({ element, selector });
     }
   }
+
+  for (const selector of TEXT_CONTAINER_SELECTORS) {
+    let elements = [];
+    try {
+      elements = document.querySelectorAll(selector);
+    } catch {
+      continue;
+    }
+    for (const element of elements) {
+      if (seen.has(element)) continue;
+      const tag = String(element.tagName ?? '').toLowerCase();
+      if (tag === 'body' || tag === 'html') continue;
+      const text = element.textContent ?? '';
+      if (!TEXT_SIGNATURE.test(text)) continue;
+      seen.add(element);
+      found.push({ element, selector: `text:${selector}` });
+    }
+  }
+
   return found;
 }
 
@@ -241,6 +276,8 @@ function cleanup(state) {
 
   exports["meta"] = meta;
   exports["OVERLAY_SELECTORS"] = OVERLAY_SELECTORS;
+  exports["TEXT_CONTAINER_SELECTORS"] = TEXT_CONTAINER_SELECTORS;
+  exports["TEXT_SIGNATURE"] = TEXT_SIGNATURE;
   exports["detect"] = detect;
   exports["mitigate"] = mitigate;
   exports["cleanup"] = cleanup;

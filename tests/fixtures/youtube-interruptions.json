@@ -1,0 +1,18 @@
+{
+  "name": "youtube-interruptions",
+  "url": "https://www.youtube.com/watch?v=aak-test",
+  "mechanism": "Bottom-left 'Experiencing interruptions?' snackbar shown when YouTube suspects an ad blocker",
+  "antiAdblock": true,
+  "body": { "scrollLocked": false },
+  "elements": [
+    { "tag": "div", "id": "interruption-snackbar", "class": ["snackbarViewModelEngagementBarWrapper"], "attrs": {}, "text": "Experiencing interruptions? Find out why" },
+    { "tag": "div", "id": "playlist-snackbar", "class": ["snackbarViewModelEngagementBarWrapper"], "attrs": {}, "text": "Video added to playlist" },
+    { "tag": "div", "id": "movie_player", "class": ["html5-video-player"], "attrs": {} },
+    { "tag": "video", "id": "video", "class": ["video-stream"], "attrs": { "controls": "" } }
+  ],
+  "expected": {
+    "mitigated": ["interruption-snackbar"],
+    "unrelated": ["playlist-snackbar", "movie_player", "video"],
+    "blockedRequests": []
+  }
+}

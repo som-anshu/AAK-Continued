@@ -3,6 +3,23 @@
 All notable changes to AAK-Continued are documented here. The format follows
 Keep a Changelog and the project uses Semantic Versioning.
 
+## [0.1.2] - 2026-12-14
+
+### Added
+
+- YouTube rules: the enforcement dialog and the text-scoped "Experiencing
+  interruptions?" snackbar, each with a fixture containing a look-alike element
+  that must survive.
+- FuckAdBlock network rule with a request fixture.
+- `:has-text()` support in the selector simulator.
+- Text-signature fallback in the userscript overlay handler for walls without
+  vendor-specific class names.
+
+### Changed
+
+- `research/DETECTION_METHODS.md` expanded with mechanism and library research
+  plus sources.
+
 ## [0.1.1] - 2026-12-14
 
 ### Added

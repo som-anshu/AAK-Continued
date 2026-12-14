@@ -1,6 +1,6 @@
 {
   "name": "aak-continued",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "A maintained, tested successor to Anti-Adblock Killer for uBlock Origin on Firefox",
   "type": "module",

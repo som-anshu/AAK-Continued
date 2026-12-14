@@ -1,49 +1,51 @@
 {
-  "version": "0.1.1",
-  "total": 24,
-  "emitted": 21,
+  "version": "0.1.2",
+  "total": 27,
+  "emitted": 24,
   "byStatus": {
     "experimental": 2,
     "legacy-unverified": 3,
     "rejected": 3,
-    "stable": 16
+    "stable": 19
   },
   "byList": {
-    "anti-adblock": 6,
+    "anti-adblock": 7,
     "anti-adblock-overlays": 5,
     "anti-adblock-popups": 3,
     "experimental": 8,
-    "video-player": 2
+    "video-player": 4
   },
   "byCategory": {
     "anti-adblock-core": 5,
     "anti-adblock-overlay": 7,
     "anti-adblock-popup": 5,
     "cosmetic-hardening": 1,
-    "network-hardening": 4,
-    "video-player": 2
+    "network-hardening": 5,
+    "video-player": 4
   },
   "byType": {
-    "cosmetic": 18,
+    "cosmetic": 20,
     "exception": 2,
-    "network": 3,
+    "network": 4,
     "scriptlet": 1
   },
   "bySource": {
     "aak-original": 5,
-    "independent-research": 19
+    "independent-research": 22
   },
   "byRisk": {
     "high": 2,
     "low": 14,
-    "medium": 8
+    "medium": 11
   },
   "byDomain": {
-    "*": 23,
-    "blockadblock.com": 1
+    "*": 24,
+    "blockadblock.com": 1,
+    "youtube.com": 2
   },
   "specificDomains": [
-    "blockadblock.com"
+    "blockadblock.com",
+    "youtube.com"
   ],
   "oldestLastVerified": "2026-12-14",
   "newestLastVerified": "2026-12-14"

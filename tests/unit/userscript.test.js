@@ -71,6 +71,25 @@ test('video handler removes overlays but never the player or video element', () 
   assert.ok(document.getElementById('video'));
 });
 
+test('overlay handler detects text-based walls without vendor classes', () => {
+  const document = buildDocument([
+    { tag: 'div', id: 'wall', classes: ['interstitial'], attrs: { role: 'dialog', 'aria-modal': 'true' }, text: 'Please disable your ad blocker to continue reading.' },
+    { tag: 'div', id: 'settings', classes: ['modal'], attrs: { role: 'dialog' }, text: 'Manage your Adblock preferences in browser settings.' },
+    { tag: 'main', id: 'content', classes: ['content'] },
+  ]);
+  document.body.style.overflow = 'hidden';
+  const env = fakeEnv(document);
+
+  const found = detectOverlay(env);
+  assert.equal(found.length, 1);
+  assert.equal(found[0].element.id, 'wall');
+
+  mitigateOverlay(found, env);
+  assert.equal(document.getElementById('wall'), null);
+  assert.ok(document.getElementById('settings'));
+  assert.equal(document.body.style.overflow, 'auto');
+});
+
 test('bait handler makes zero-size bait elements measurable', () => {
   const document = buildDocument([{ tag: 'div', id: 'adsbox', classes: ['adsbox'] }]);
   const env = fakeEnv(document);

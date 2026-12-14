@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: text-based anti-adblock wall</title>
+  <style>
+    .interstitial { position: fixed; inset: 0; display: grid; place-items: center; background: #111; color: #fff; z-index: 1000; }
+    .modal { border: 1px solid #999; padding: 1rem; margin: 1rem; }
+    .content { padding: 1rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>Article</h1></main>
+  <div id="wall" class="interstitial" role="dialog" aria-modal="true">Please disable your ad blocker to continue reading.</div>
+  <div id="settings" class="modal" role="dialog">Manage your Adblock preferences in browser settings.</div>
+  <script>document.body.style.overflow = 'hidden';</script>
+</body>
+</html>

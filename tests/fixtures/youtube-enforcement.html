@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: YouTube enforcement dialog</title>
+  <style>
+    ytd-enforcement-message-view-model { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.85); color: #fff; z-index: 1000; }
+    .html5-video-player { width: 640px; height: 360px; background: #000; }
+    .video-stream { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div id="movie_player" class="html5-video-player">
+    <video id="video" class="video-stream" controls></video>
+  </div>
+  <ytd-enforcement-message-view-model id="enforcement" class="ytd-enforcement-message-view-model" role="dialog">
+    Ad blockers violate YouTube's Terms of Service
+  </ytd-enforcement-message-view-model>
+  <script>document.body.style.overflow = 'hidden';</script>
+</body>
+</html>

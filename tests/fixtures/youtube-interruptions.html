@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: YouTube interruptions snackbar</title>
+  <style>
+    .snackbarViewModelEngagementBarWrapper { position: fixed; bottom: 12px; left: 12px; background: #222; color: #fff; padding: 8px 12px; }
+    .html5-video-player { width: 640px; height: 360px; background: #000; }
+    .video-stream { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div id="movie_player" class="html5-video-player">
+    <video id="video" class="video-stream" controls></video>
+  </div>
+  <div id="interruption-snackbar" class="snackbarViewModelEngagementBarWrapper">Experiencing interruptions? Find out why</div>
+  <div id="playlist-snackbar" class="snackbarViewModelEngagementBarWrapper">Video added to playlist</div>
+</body>
+</html>

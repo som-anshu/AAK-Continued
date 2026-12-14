@@ -1,6 +1,6 @@
 ! Title: AAK-Continued Core
 ! Description: Core anti-adblock mitigations and shared definitions.
-! Version: 0.1.1
+! Version: 0.1.2
 ! Expires: 4 days
 ! Homepage: https://github.com/som-anshu/AAK-Continued
 ! License: GPL-3.0-only (code) / CC BY-SA 4.0 (adapted filter rules)

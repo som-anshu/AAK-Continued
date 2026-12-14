@@ -182,6 +182,34 @@
     "reason": "Player-specific warning strip; scoped to the player warning, not to the player itself."
   },
   {
+    "id": "youtube-interruptions-001",
+    "domain": "youtube.com",
+    "category": "video-player",
+    "type": "cosmetic",
+    "rule": "youtube.com##.snackbarViewModelEngagementBarWrapper:has-text(/Experiencing interruptions\\?/i)",
+    "source": "independent-research",
+    "status": "stable",
+    "list": "video-player",
+    "risk": "medium",
+    "last_verified": "2026-12-14",
+    "test_fixture": "youtube-interruptions",
+    "reason": "Hides YouTube's 'Experiencing interruptions?' snackbar. Text-scoped so other snackbars (playlist, notices) with the same wrapper stay visible. YouTube changes its DOM often; re-verify when it stops matching."
+  },
+  {
+    "id": "youtube-enforcement-001",
+    "domain": "youtube.com",
+    "category": "video-player",
+    "type": "cosmetic",
+    "rule": "youtube.com##ytd-enforcement-message-view-model",
+    "source": "independent-research",
+    "status": "stable",
+    "list": "video-player",
+    "risk": "medium",
+    "last_verified": "2026-12-14",
+    "test_fixture": "youtube-enforcement",
+    "reason": "Hides the YouTube anti-adblock enforcement dialog. The selector is purpose-named and scoped to youtube.com; the player and video elements are untouched."
+  },
+  {
     "id": "network-blockadblock-001",
     "domain": "*",
     "category": "network-hardening",
@@ -208,6 +236,20 @@
     "last_verified": "2026-12-14",
     "test_fixture": "basic-overlay",
     "reason": "Catches first-party copies of the BlockAdBlock script that the host-based rule misses. Path-anchored to the library filename and limited to scripts."
+  },
+  {
+    "id": "network-fuckadblock-001",
+    "domain": "*",
+    "category": "network-hardening",
+    "type": "network",
+    "rule": "/fuckadblock.$script",
+    "source": "independent-research",
+    "status": "stable",
+    "list": "anti-adblock",
+    "risk": "medium",
+    "last_verified": "2026-12-14",
+    "test_fixture": "basic-overlay",
+    "reason": "Blocks the FuckAdBlock detection library by filename, including minified builds. Script-only; medium risk because a page calling its API without the library could throw."
   },
   {
     "id": "network-blockadblock-exception-001",

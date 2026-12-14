@@ -30,6 +30,17 @@ test('supports :not()', () => {
   assert.equal(matchesSelector(element, 'div:not(.dark)'), false);
 });
 
+test('supports :has-text() with plain text and regex', () => {
+  const snackbar = {
+    tag: 'div',
+    class: ['snackbarViewModelEngagementBarWrapper'],
+    text: 'Experiencing interruptions? Find out why',
+  };
+  assert.equal(matchesSelector(snackbar, '.snackbarViewModelEngagementBarWrapper:has-text(Experiencing interruptions)'), true);
+  assert.equal(matchesSelector(snackbar, '.snackbarViewModelEngagementBarWrapper:has-text(/experiencing interruptions\\?/i)'), true);
+  assert.equal(matchesSelector(snackbar, '.snackbarViewModelEngagementBarWrapper:has-text(Added to playlist)'), false);
+});
+
 test('strips uBO action pseudo-classes', () => {
   const parsed = parseSelector('.adblock-overlay:style(display: block !important)');
   assert.deepEqual(parsed.actions, ['style']);
@@ -41,4 +52,5 @@ test('returns null for selectors it cannot simulate', () => {
   assert.equal(parseSelector('.a .b'), null);
   assert.equal(matchesSelector(element, '.a .b'), null);
   assert.equal(parseSelector(':has(.adblock)'), null);
+  assert.equal(parseSelector(':has-text(/unterminated)'), null);
 });

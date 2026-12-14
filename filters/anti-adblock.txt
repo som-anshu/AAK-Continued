@@ -1,6 +1,6 @@
 ! Title: AAK-Continued Anti-Adblock
 ! Description: General anti-adblock detection and blocking-page rules.
-! Version: 0.1.1
+! Version: 0.1.2
 ! Expires: 4 days
 ! Homepage: https://github.com/som-anshu/AAK-Continued
 ! License: GPL-3.0-only (code) / CC BY-SA 4.0 (adapted filter rules)
@@ -9,6 +9,7 @@
 !
 @@||blockadblock.com^$script,domain=blockadblock.com
 /blockadblock.js$script
+/fuckadblock.$script
 ##.adblock-notice
 ##.blockadblock
 ###blockadblock

@@ -31,6 +31,11 @@ test('stable rules only match declared anti-adblock elements', () => {
         `${fixture.name}: rule ${match.entryId} matched unrelated element "${match.elementId}"`,
       );
     }
+    if (fixture.purpose === 'userscript') {
+      // Userscript-only fixtures are exercised by handler tests, not filter rules.
+      assert.equal(matches.length, 0, `${fixture.name}: should not be matched by filter rules`);
+      continue;
+    }
     if (!fixture.antiAdblock) {
       assert.equal(matches.length, 0, `${fixture.name}: false-positive page was matched`);
     } else if (expected.size > 0) {

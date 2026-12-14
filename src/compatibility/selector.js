@@ -25,7 +25,7 @@ export function parseSelector(selector) {
     return '';
   });
 
-  if (/[\s>+~]/.test(value)) return null; // descendant/sibling combinators unsupported
+  if (hasTopLevelCombinator(value)) return null; // descendant/sibling combinators unsupported
 
   const tokens = [];
   let rest = value;
@@ -69,6 +69,13 @@ export function parseSelector(selector) {
       if (!inner || inner.tokens.length !== 1) return null;
       tokens.push({ type: 'not', inner: inner.tokens[0] });
       rest = rest.slice(end + 1);
+    } else if (rest.startsWith(':has-text(')) {
+      const end = matchParen(rest, 9);
+      if (end === -1) return null;
+      const parsed = parseTextArgument(rest.slice(10, end).trim());
+      if (!parsed) return null;
+      tokens.push({ type: 'has-text', ...parsed });
+      rest = rest.slice(end + 1);
     } else {
       return null;
     }
@@ -76,6 +83,33 @@ export function parseSelector(selector) {
   }
 
   return { tokens, actions };
+}
+
+/** Whitespace/>,+,~ outside parentheses means a combinator we cannot simulate. */
+function hasTopLevelCombinator(value) {
+  let depth = 0;
+  for (const character of value) {
+    if (character === '(') depth += 1;
+    else if (character === ')') depth = Math.max(0, depth - 1);
+    else if (depth === 0 && /[\s>+~]/.test(character)) return true;
+  }
+  return false;
+}
+
+function parseTextArgument(argument) {
+  if (!argument) return null;
+  if (argument.startsWith('/')) {
+    const closing = argument.lastIndexOf('/');
+    if (closing <= 1) return null;
+    const body = argument.slice(1, closing);
+    const flags = argument.slice(closing + 1);
+    try {
+      return { kind: 'regex', value: new RegExp(body, flags) };
+    } catch {
+      return null;
+    }
+  }
+  return { kind: 'text', value: argument };
 }
 
 function matchParen(value, openIndex) {
@@ -102,6 +136,7 @@ export function matchesSelector(element, selector) {
   const state = {
     tag: (element.tag ?? 'div').toLowerCase(),
     id: element.id ?? '',
+    text: element.text ?? '',
     class: element.class ?? [],
     attrs: Object.fromEntries(
       Object.entries(element.attrs ?? {}).map(([key, value]) => [key.toLowerCase(), String(value)]),
@@ -139,6 +174,9 @@ function matchToken(state, token) {
     }
     case 'not':
       return !matchToken(state, token.inner);
+    case 'has-text':
+      if (token.kind === 'regex') return token.value.test(state.text);
+      return state.text.toLowerCase().includes(token.value.toLowerCase());
     default:
       return false;
   }

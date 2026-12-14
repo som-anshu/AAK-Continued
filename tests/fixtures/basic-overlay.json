@@ -12,11 +12,15 @@
   ],
   "requests": [
     { "url": "https://cdn.blockadblock.com/blockadblock.js", "type": "script", "thirdParty": true },
+    { "url": "https://cdn.jsdelivr.net/npm/fuckadblock@3.2.1/fuckadblock.min.js", "type": "script", "thirdParty": true },
     { "url": "https://cdn.example.com/app.js", "type": "script", "thirdParty": false }
   ],
   "expected": {
     "mitigated": ["adblock-overlay", "blockadblock"],
     "unrelated": ["content", "continue"],
-    "blockedRequests": ["https://cdn.blockadblock.com/blockadblock.js"]
+    "blockedRequests": [
+      "https://cdn.blockadblock.com/blockadblock.js",
+      "https://cdn.jsdelivr.net/npm/fuckadblock@3.2.1/fuckadblock.min.js"
+    ]
   }
 }

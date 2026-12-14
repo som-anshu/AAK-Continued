@@ -15,6 +15,22 @@ export const OVERLAY_SELECTORS = [
   '#blockadblock',
 ];
 
+/**
+ * Fallback for walls with no vendor-specific class names. A container is only
+ * considered when its own text carries a strong anti-adblock imperative, and
+ * the protected-dialog guard still runs before removal.
+ */
+export const TEXT_CONTAINER_SELECTORS = [
+  '[role="dialog"]',
+  '[aria-modal="true"]',
+  '.modal',
+  '.overlay',
+  '.interstitial',
+  '.wall',
+];
+
+export const TEXT_SIGNATURE = /(?:disable|turn off|remove|deactivate|whitelist)[^.]{0,60}ad ?block|ad ?block(?:er)? (?:was |is )?detected|adblock(?:ing)? (?:is )?not allowed/i;
+
 export function detect(env) {
   const document = env?.document;
   if (!document?.querySelectorAll) return [];
@@ -33,6 +49,25 @@ export function detect(env) {
       found.push({ element, selector });
     }
   }
+
+  for (const selector of TEXT_CONTAINER_SELECTORS) {
+    let elements = [];
+    try {
+      elements = document.querySelectorAll(selector);
+    } catch {
+      continue;
+    }
+    for (const element of elements) {
+      if (seen.has(element)) continue;
+      const tag = String(element.tagName ?? '').toLowerCase();
+      if (tag === 'body' || tag === 'html') continue;
+      const text = element.textContent ?? '';
+      if (!TEXT_SIGNATURE.test(text)) continue;
+      seen.add(element);
+      found.push({ element, selector: `text:${selector}` });
+    }
+  }
+
   return found;
 }
 

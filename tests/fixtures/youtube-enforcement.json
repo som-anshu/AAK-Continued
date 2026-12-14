@@ -1,0 +1,17 @@
+{
+  "name": "youtube-enforcement",
+  "url": "https://www.youtube.com/watch?v=aak-test-2",
+  "mechanism": "YouTube anti-adblock enforcement dialog blocking playback",
+  "antiAdblock": true,
+  "body": { "scrollLocked": true },
+  "elements": [
+    { "tag": "ytd-enforcement-message-view-model", "id": "enforcement", "class": ["ytd-enforcement-message-view-model"], "attrs": { "role": "dialog" }, "text": "Ad blockers violate YouTube's Terms of Service" },
+    { "tag": "div", "id": "movie_player", "class": ["html5-video-player"], "attrs": {} },
+    { "tag": "video", "id": "video", "class": ["video-stream"], "attrs": { "controls": "" } }
+  ],
+  "expected": {
+    "mitigated": ["enforcement"],
+    "unrelated": ["movie_player", "video"],
+    "blockedRequests": []
+  }
+}

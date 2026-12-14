@@ -1,6 +1,6 @@
 ! Title: AAK-Continued Video Player
 ! Description: Anti-adblock playback interruptions and player overlays.
-! Version: 0.1.1
+! Version: 0.1.2
 ! Expires: 4 days
 ! Homepage: https://github.com/som-anshu/AAK-Continued
 ! License: GPL-3.0-only (code) / CC BY-SA 4.0 (adapted filter rules)
@@ -9,3 +9,5 @@
 !
 ##.player-adblock-warning
 ##.video-adblock-overlay
+youtube.com##.snackbarViewModelEngagementBarWrapper:has-text(/Experiencing interruptions\?/i)
+youtube.com##ytd-enforcement-message-view-model

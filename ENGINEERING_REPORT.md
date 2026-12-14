@@ -31,8 +31,8 @@ A complete, registry-driven repository at `~/Desktop/AAK-Continued`:
 - **Tooling** (`scripts/`): build (with `--check` for CI), validate, deduplicate,
   metadata, overlap check against upstream lists, DNS domain audit, release
   packaging with checksums and notes, optional live-site probe.
-- **Tests**: unit, simulation/integration and regression suites (90 tests total:
-  89 pass, 1 skipped because Playwright is not installed). An end-to-end test
+- **Tests**: unit, simulation/integration and regression suites (92 tests total:
+  91 pass, 1 skipped because Playwright is not installed). An end-to-end test
   executes the built userscript artifact in a DOM-like VM context.
 - **CI/CD** (`.github/workflows/`): pull-request validation, scheduled
   maintenance (source availability + upstream overlap report) and tag-triggered
@@ -87,7 +87,7 @@ pages were unreachable (`fetch failed`), so they are reported `BLOCKED`, not
 
 Command: `node --test tests/unit tests/integration tests/regression`
 
-- 90 tests, 89 pass, 0 fail, 1 skipped.
+- 92 tests, 91 pass, 0 fail, 1 skipped.
 - Skipped: Playwright Firefox browser test (Playwright not installed).
 - Also run successfully:
   - `node scripts/build.js --check` - all generated files up to date.

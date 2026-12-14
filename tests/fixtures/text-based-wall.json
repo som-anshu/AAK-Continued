@@ -1,0 +1,14 @@
+{
+  "name": "text-based-wall",
+  "purpose": "userscript",
+  "url": "https://text-wall.aak.test/",
+  "mechanism": "Anti-adblock wall with no vendor-specific class names; only its text gives it away",
+  "antiAdblock": true,
+  "body": { "scrollLocked": true },
+  "elements": [
+    { "tag": "div", "id": "wall", "class": ["interstitial"], "attrs": { "role": "dialog", "aria-modal": "true" }, "text": "Please disable your ad blocker to continue reading." },
+    { "tag": "div", "id": "settings", "class": ["modal"], "attrs": { "role": "dialog" }, "text": "Manage your Adblock preferences in browser settings." },
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} }
+  ],
+  "expected": { "mitigated": ["wall"], "unrelated": ["settings", "content"], "blockedRequests": [] }
+}
