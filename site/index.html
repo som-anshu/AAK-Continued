@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AAK-Continued - one-click setup</title>
+  <meta name="description" content="Add AAK-Continued anti-adblock filters to uBlock Origin in a few clicks. No telemetry, no tracking.">
+  <style>
+    :root {
+      --bg: #0d0f12; --panel: #16181d; --panel-2: #1d2027; --line: #2b2f38;
+      --text: #e8e8ea; --muted: #9aa1ae; --accent: #4f8cff; --good: #38c172; --warn: #f2b632;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(1200px 500px at 70% -10%, #1b2a4a 0%, var(--bg) 60%);
+      color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    a { color: var(--accent); }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+    header { text-align: center; margin-bottom: 36px; }
+    h1 { font-size: clamp(30px, 6vw, 46px); margin: 0 0 8px; letter-spacing: -.02em; }
+    h1 span { color: var(--accent); }
+    .tagline { color: var(--muted); font-size: 17px; margin: 0 auto; max-width: 620px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+    .badge { border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: var(--muted); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 18px 0; }
+    .step { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .num { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+    h2 { font-size: 19px; margin: 0; }
+    .lead { color: var(--muted); margin: 4px 0 16px; }
+    .list-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center;
+      padding: 12px 0; border-top: 1px solid var(--line); }
+    .list-row:first-of-type { border-top: 0; }
+    .list-name { font-weight: 600; }
+    .list-name .rec { color: var(--good); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-left: 6px; }
+    .list-desc { color: var(--muted); font-size: 13px; }
+    input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    button, .btn { font: inherit; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2);
+      color: var(--text); padding: 8px 12px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    button:hover, .btn:hover { filter: brightness(1.15); }
+    .btn.primary, button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .btn.ghost { background: transparent; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+    .note strong { color: var(--text); }
+    textarea { width: 100%; min-height: 132px; resize: vertical; background: #0b0d10; color: var(--text);
+      border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .setup-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .settings { display: grid; gap: 8px; margin-top: 16px; }
+    .settings label { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 13.5px; }
+    .settings input { margin-top: 3px; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin: 8px 0 0; }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 44px; }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); opacity: 0;
+      background: #22262e; border: 1px solid var(--line); padding: 9px 16px; border-radius: 999px; font-size: 13px;
+      transition: .2s ease; pointer-events: none; z-index: 10; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    code { background: #0b0d10; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-size: 12.5px; }
+    @media (max-width: 620px) {
+      .list-row { grid-template-columns: 26px 1fr; }
+      .row-actions { grid-column: 1 / -1; justify-content: flex-start; padding-left: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>AAK-<span>Continued</span></h1>
+      <p class="tagline">Get past "please disable your ad blocker" walls. Click, add, done.</p>
+      <div class="badges">
+        <span class="badge">Firefox + uBlock Origin</span>
+        <span class="badge">No telemetry</span>
+        <span class="badge">Open source</span>
+        <span class="badge">No paywall bypass</span>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="step1">
+      <div class="step"><span class="num">1</span><h2 id="step1">Add filters to uBlock Origin</h2></div>
+      <p class="lead">Pick the lists you want (the recommended ones are already selected), then click <strong>Add to uBO</strong>.</p>
+      <div id="lists"></div>
+      <p class="note"><strong>Nothing happened?</strong> In the page that opens, click the blue <strong>Subscribe</strong> button from uBlock Origin. Or right-click an "Add to uBO" button and choose <em>uBlock Origin → Subscribe to filter list</em>. If you prefer manual setup, copy the URL and use the box below.</p>
+    </section>
+
+    <section class="card" aria-labelledby="step2">
+      <div class="step"><span class="num">2</span><h2 id="step2">Optional: install the userscript</h2></div>
+      <p class="lead">Only needed for cases filters cannot handle, like a page that locks scrolling. Requires <a href="https://addons.mozilla.org/firefox/addon/violentmonkey/" rel="noopener">Violentmonkey</a> (or Tampermonkey).</p>
+      <a class="btn primary" id="userscript-link" href="#">Install userscript</a>
+      <span class="note">After installing, open its menu (or press <code>Alt+Shift+A</code>) to change settings.</span>
+    </section>
+
+    <section class="card" aria-labelledby="setup">
+      <div class="step"><h2 id="setup">Your setup</h2></div>
+      <p class="lead">Copy these URLs into uBlock Origin: <strong>Dashboard → Filter lists → Import…</strong>, paste one URL per line, then <strong>Apply changes</strong>.</p>
+      <textarea id="setup-urls" readonly aria-label="Selected subscription URLs"></textarea>
+      <div class="setup-actions">
+        <button class="primary" id="copy-all">Copy all URLs</button>
+        <button id="copy-first">Copy recommended only</button>
+      </div>
+
+      <div class="settings">
+        <label><input type="checkbox" id="opt-experimental"> Include the <strong>experimental</strong> list (not recommended - unverified rules)</label>
+        <label><input type="checkbox" id="opt-userscript" checked> I installed the userscript</label>
+        <label><input type="checkbox" id="opt-remember" checked> Remember my choices in this browser (local storage only)</label>
+      </div>
+      <p class="note" id="privacy-note">This page stores your choices locally. Nothing is sent anywhere.</p>
+    </section>
+
+    <section class="card" aria-labelledby="faq">
+      <div class="step"><h2 id="faq">Questions</h2></div>
+      <details>
+        <summary>Does this block ads or only anti-adblock messages?</summary>
+        <p>It targets anti-adblock interference: overlays, blocking pages, repeated popups and player warnings. It is meant to be used alongside your normal ad blocker, not instead of it.</p>
+      </details>
+      <details>
+        <summary>Will it break websites?</summary>
+        <p>Rules use narrow, purpose-named selectors, and the userscript refuses to remove login, payment or cookie-consent dialogs. No filter list is perfect: if a site breaks, disable the list there and report it on GitHub.</p>
+      </details>
+      <details>
+        <summary>Does it bypass paywalls or DRM?</summary>
+        <p>No. It does not touch authentication, subscriptions, paywalls, DRM or access controls. It only removes the "disable your adblocker" obstruction.</p>
+      </details>
+      <details>
+        <summary>How do I turn it off?</summary>
+        <p>In uBlock Origin, untick the list. For the userscript, press <code>Alt+Shift+A</code> and untick <strong>Enabled</strong>, or set the kill switch described in the README.</p>
+      </details>
+      <details>
+        <summary>What data do you collect?</summary>
+        <p>None. No analytics, no telemetry, no ads. The userscript asks for no network access and reads no browsing data.</p>
+      </details>
+      <details>
+        <summary>Why does uBlock Origin warn about third-party lists?</summary>
+        <p>uBO shows a reminder for any list it does not ship itself. Check the source (this page and the GitHub repository) before subscribing, like you should with any list.</p>
+      </details>
+    </section>
+
+    <footer>
+      <a href="https://github.com/som-anshu/AAK-Continued">GitHub</a> ·
+      Code: GPL-3.0 · Filter lists: CC BY-SA 4.0 ·
+      Not affiliated with uBlock Origin or any listed site.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var BASE = 'https://som-anshu.github.io/AAK-Continued/';
+      var USERSCRIPT = 'https://raw.githubusercontent.com/som-anshu/AAK-Continued/main/userscripts/aak-continued.user.js';
+      var STORAGE_KEY = 'aak-install:settings';
+
+      var LISTS = [
+        { id: 'anti-adblock', file: 'filters/anti-adblock.txt', title: 'Anti-Adblock', desc: 'Detection scripts, blocking pages and core mitigations.', recommended: true },
+        { id: 'anti-adblock-overlays', file: 'filters/anti-adblock-overlays.txt', title: 'Anti-Adblock Overlays', desc: 'Full-screen and modal "disable your adblocker" walls.', recommended: true },
+        { id: 'anti-adblock-popups', file: 'filters/anti-adblock-popups.txt', title: 'Anti-Adblock Popups', desc: 'Repeating prompts, warnings and banners.', recommended: true },
+        { id: 'video-player', file: 'filters/video-player.txt', title: 'Video Player', desc: 'Player overlays and playback interruption warnings.', recommended: true },
+        { id: 'core', file: 'filters/core.txt', title: 'Core', desc: 'Shared definitions and core rules.', recommended: false },
+        { id: 'cosmetic', file: 'filters/cosmetic.txt', title: 'Cosmetic Hardening', desc: 'Extra narrow cosmetic rules.', recommended: false },
+        { id: 'experimental', file: 'filters/experimental.txt', title: 'Experimental', desc: 'Unverified rules. Only for testing.', recommended: false, experimental: true }
+      ];
+
+      var state = { selected: [], experimental: false, userscript: true, remember: true };
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var saved = JSON.parse(raw);
+          if (Array.isArray(saved.selected)) state.selected = saved.selected;
+          if (typeof saved.experimental === 'boolean') state.experimental = saved.experimental;
+          if (typeof saved.userscript === 'boolean') state.userscript = saved.userscript;
+          if (typeof saved.remember === 'boolean') state.remember = saved.remember;
+        } catch (error) { /* ignore */ }
+      }
+
+      function save() {
+        try {
+          if (state.remember) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch (error) { /* storage may be blocked */ }
+      }
+
+      function urlFor(list) { return BASE + list.file; }
+
+      function subscribeUrl(list) {
+        return 'https://subscribe.adblockplus.org/?location=' + encodeURIComponent(urlFor(list)) +
+          '&title=' + encodeURIComponent('AAK-Continued ' + list.title);
+      }
+
+      function selectedLists() {
+        return LISTS.filter(function (list) {
+          if (list.experimental) return state.experimental;
+          return state.selected.indexOf(list.id) !== -1;
+        });
+      }
+
+      function render() {
+        var container = document.getElementById('lists');
+        container.textContent = '';
+        LISTS.forEach(function (list) {
+          if (list.experimental) return;
+          var row = document.createElement('div');
+          row.className = 'list-row';
+
+          var check = document.createElement('input');
+          check.type = 'checkbox';
+          check.checked = state.selected.indexOf(list.id) !== -1;
+          check.setAttribute('aria-label', 'Select ' + list.title);
+          check.addEventListener('change', function () {
+            var index = state.selected.indexOf(list.id);
+            if (check.checked && index === -1) state.selected.push(list.id);
+            if (!check.checked && index !== -1) state.selected.splice(index, 1);
+            save();
+            renderSetup();
+          });
+
+          var text = document.createElement('div');
+          var name = document.createElement('div');
+          name.className = 'list-name';
+          name.textContent = list.title;
+          if (list.recommended) {
+            var rec = document.createElement('span');
+            rec.className = 'rec';
+            rec.textContent = 'recommended';
+            name.appendChild(rec);
+          }
+          var desc = document.createElement('div');
+          desc.className = 'list-desc';
+          desc.textContent = list.desc;
+          text.appendChild(name);
+          text.appendChild(desc);
+
+          var actions = document.createElement('div');
+          actions.className = 'row-actions';
+
+          var add = document.createElement('a');
+          add.className = 'btn primary';
+          add.textContent = 'Add to uBO';
+          add.href = subscribeUrl(list);
+          add.rel = 'noopener';
+
+          var copy = document.createElement('button');
+          copy.textContent = 'Copy URL';
+          copy.addEventListener('click', function () { copyText(urlFor(list)); });
+
+          actions.appendChild(add);
+          actions.appendChild(copy);
+
+          row.appendChild(check);
+          row.appendChild(text);
+          row.appendChild(actions);
+          container.appendChild(row);
+        });
+        renderSetup();
+      }
+
+      function renderSetup() {
+        var urls = selectedLists().map(urlFor).join('\n');
+        document.getElementById('setup-urls').value = urls;
+        document.getElementById('opt-experimental').checked = state.experimental;
+        document.getElementById('opt-userscript').checked = state.userscript;
+        document.getElementById('opt-remember').checked = state.remember;
+      }
+
+      function copyText(text) {
+        if (!text) { toast('Nothing selected'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast('Copied'); }, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand('copy'); toast('Copied'); } catch (error) { toast('Copy failed - select the text manually'); }
+          area.remove();
+        }
+      }
+
+      var toastTimer;
+      function toast(message) {
+        var element = document.getElementById('toast');
+        element.textContent = message;
+        element.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { element.classList.remove('show'); }, 1600);
+      }
+
+      document.getElementById('userscript-link').href = USERSCRIPT;
+      document.getElementById('copy-all').addEventListener('click', function () {
+        copyText(document.getElementById('setup-urls').value);
+      });
+      document.getElementById('copy-first').addEventListener('click', function () {
+        var recommended = LISTS.filter(function (list) { return list.recommended; }).map(urlFor).join('\n');
+        copyText(recommended);
+      });
+      document.getElementById('opt-experimental').addEventListener('change', function (event) {
+        state.experimental = event.target.checked;
+        save();
+        renderSetup();
+      });
+      document.getElementById('opt-userscript').addEventListener('change', function (event) {
+        state.userscript = event.target.checked;
+        save();
+      });
+      document.getElementById('opt-remember').addEventListener('change', function (event) {
+        state.remember = event.target.checked;
+        save();
+      });
+
+      load();
+      if (state.selected.length === 0) {
+        state.selected = LISTS.filter(function (list) { return list.recommended; }).map(function (list) { return list.id; });
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

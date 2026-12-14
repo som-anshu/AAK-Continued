@@ -10,7 +10,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { buildAll, collectOutputs } from './build.js';
 import { ROOT, loadPackage } from './shared.js';
@@ -20,7 +20,10 @@ await buildAll({ check: false });
 
 const outputs = await collectOutputs();
 const dist = join(ROOT, 'dist');
+await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
+// The one-click install page is served from the Pages root.
+await cp(join(ROOT, 'site'), dist, { recursive: true });
 
 const files = [];
 for (const file of outputs.keys()) {
