@@ -13,7 +13,7 @@ A complete, registry-driven repository at `~/Desktop/AAK-Continued`:
   duplicate, type mismatch, future-date, provenance and experimental-leak
   checks), deduplicator, conflict detector, deterministic list generator and
   metadata generator.
-- **Seven independently subscribable lists** (`filters/`): core, anti-adblock,
+- **Seven separate lists** (`filters/`): core, anti-adblock,
   anti-adblock-overlays, anti-adblock-popups, video-player, cosmetic,
   experimental. Headers are uBO-compatible `!` comments.
 - **Optional userscript** (`src/userscript/`, built to
@@ -25,9 +25,9 @@ A complete, registry-driven repository at `~/Desktop/AAK-Continued`:
   with a localStorage fallback and no remote code.
 - **Settings UX**: a shadow-DOM settings panel reachable from the userscript
   menu, `Alt+Shift+A` or `?aak_settings=1`, with enabled/handler/debug toggles.
-- **One-click install page** (`site/index.html`, published at the Pages root):
-  click-to-subscribe links, per-list copy buttons, a setup URL box, and
-  preferences stored locally only.
+- **Static install helper** (`site/index.html`): click-to-subscribe links,
+  per-list copy buttons, a setup URL box, and preferences stored locally only.
+  It only produces URLs; the project itself does not rely on being hosted.
 - **Tooling** (`scripts/`): build (with `--check` for CI), validate, deduplicate,
   metadata, overlap check against upstream lists, DNS domain audit, release
   packaging with checksums and notes, optional live-site probe.
@@ -35,8 +35,8 @@ A complete, registry-driven repository at `~/Desktop/AAK-Continued`:
   87 pass, 1 skipped because Playwright is not installed). An end-to-end test
   executes the built userscript artifact in a DOM-like VM context.
 - **CI/CD** (`.github/workflows/`): pull-request validation, scheduled
-  maintenance (source availability + upstream overlap report), tag release with
-  Pages deployment. Issue/PR templates and Dependabot config included.
+  maintenance (source availability + upstream overlap report) and tag-triggered
+  release packaging. Issue/PR templates and Dependabot config included.
 - **Documentation**: README, CONTRIBUTING, RULES, TESTING, SECURITY, CHANGELOG,
   CODE_OF_CONDUCT, research records and this report.
 
@@ -120,9 +120,9 @@ fake DOM. They do **not** validate uBlock Origin behavior in a real browser.
 - The bait-element check itself is not prevented, only the resulting overlay is
   mitigated.
 - Exact-rule overlap checking does not detect semantic duplicates.
-- The subscription URLs and install page require the project to be published to
-  GitHub Pages first (the page depends on JavaScript for the interactive list
-  builder; the filter URLs are still printed in the page source).
+- The install helper hardcodes a hosted base URL, so it is only useful if the
+  files are served from that location; local use is via uBO's "Import from
+  file" and a userscript manager. It is not required.
 
 ## Remaining work
 
@@ -137,16 +137,14 @@ fake DOM. They do **not** validate uBlock Origin behavior in a real browser.
    fixture.
 6. Periodically run the overlap report and retire rules superseded upstream.
 
-## Steps to publish and maintain
+## Maintaining the tree
 
-1. Review the tree, then create the public repository and push (`main`).
-2. Enable GitHub Pages with the "GitHub Actions" source.
-3. Tag `v0.1.0` and push the tag - the release workflow builds, validates,
-   publishes the GitHub release with `dist/**`, and deploys the Pages artifact.
-4. Subscribe in uBO via the URLs in `README.md`.
-5. Maintenance: weekly CI validates and reports upstream overlap; Dependabot
-   watches actions; new rules go through fixture + registry + review as
-   documented in `CONTRIBUTING.md`.
+1. Keep `registry/rules.json` as the only place rules are edited.
+2. Run `node scripts/build.js --check`, `node scripts/validate.js` and the test
+   suite before every commit.
+3. New rules go through fixture + registry + review as documented in
+   `CONTRIBUTING.md`; weekly CI also reports overlap with upstream lists.
+4. Hosting is optional and not assumed by the project.
 
 ## Project status
 

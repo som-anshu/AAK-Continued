@@ -23,8 +23,8 @@ exceptions, regex `$` anchors), registry validation (duplicates, type mismatch,
 future dates, unknown provenance, experimental leakage), deduplication,
 exception conflicts, deterministic generation, metadata, uBO domain matching,
 selector simulation, the ESM bundler, the userscript handlers against a fake
-DOM, userscript settings persistence, and the install page (all stable lists,
-local-only storage, no remote scripts).
+DOM, userscript settings persistence, and the install helper page (all stable
+lists, local-only storage, no remote scripts).
 
 ## Simulation / integration tests
 

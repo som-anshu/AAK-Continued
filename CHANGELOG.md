@@ -9,7 +9,7 @@ Keep a Changelog and the project uses Semantic Versioning.
 
 - Initial registry (`registry/rules.json`) as the single source of truth for
   managed rules, with provenance, risk, status, fixture and verification date.
-- Filter generation for seven independently subscribable uBlock Origin lists:
+- Filter generation for seven separate uBlock Origin lists:
   core, anti-adblock, anti-adblock-overlays, anti-adblock-popups, video-player,
   cosmetic and experimental.
 - Validation, deduplication, metadata generation and overlap checking scripts.
@@ -18,7 +18,7 @@ Keep a Changelog and the project uses Semantic Versioning.
 - Userscript settings panel (menu command, `Alt+Shift+A`, or
   `?aak_settings=1`) with per-handler toggles, debug mode and persisted
   GM/local storage.
-- One-click install page (`site/index.html`) with click-to-subscribe links,
+- Static install helper page (`site/index.html`) with subscribe links,
   per-list copy buttons, a "your setup" URL box and locally stored preferences.
 - Zero-dependency test suite: parser, validator, deduplicator, generator,
   metadata, domain matching, selector simulation, bundler, userscript handlers

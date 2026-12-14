@@ -46,4 +46,4 @@ This project starts from the research above rather than a copy:
   optional, narrowly scoped userscript.
 
 AAK-Continued keeps three historical rules in its experimental list, rejects
-the unsafe or obsolete ones, and builds a registry-driven, tested successor.
+the unsafe or obsolete ones, and builds a registry-driven, tested continuation.
