@@ -97,6 +97,29 @@ test('controller scans once and observes mutations', () => {
   assert.equal(disconnected, true);
 });
 
+test('settings can disable one handler without disabling the others', () => {
+  const document = buildDocument([
+    { tag: 'div', id: 'ov', classes: ['adblock-overlay'] },
+    { tag: 'div', id: 'pop', classes: ['adblock-popup'] },
+  ]);
+  const env = fakeEnv(document, {
+    storage: { 'aak-continued:settings': JSON.stringify({ handlers: { popup: false } }) },
+  });
+  const controller = createController(env);
+  controller.start();
+  assert.equal(document.getElementById('ov'), null);
+  assert.ok(document.getElementById('pop'));
+});
+
+test('the enabled setting prevents the controller from starting', () => {
+  const document = buildDocument([{ tag: 'div', id: 'ov', classes: ['adblock-overlay'] }]);
+  const env = fakeEnv(document, {
+    storage: { 'aak-continued:settings': JSON.stringify({ enabled: false }) },
+  });
+  assert.equal(createController(env).start(), false);
+  assert.ok(document.getElementById('ov'));
+});
+
 test('kill switch prevents the controller from starting', () => {
   const document = buildDocument([{ tag: 'div', id: 'ov', classes: ['adblock-overlay'] }]);
   const env = fakeEnv(document, { storage: { 'aak-continued:disabled': '1' } });

@@ -24,7 +24,9 @@ const USERSCRIPT_HEADER = `// ==UserScript==
 // @license      GPL-3.0-only
 // @match        *://*/*
 // @run-at       document-end
-// @grant        none
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
 // @noframes
 // ==/UserScript==
 

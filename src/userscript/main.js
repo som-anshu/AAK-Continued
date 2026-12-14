@@ -1,15 +1,23 @@
 import { handlers } from './handlers/index.js';
 import { createLogger, debounce, isDebug, isDisabled, matchDomain } from './core.js';
+import { handlerEnabled, loadSettings } from './settings.js';
+import { openSettings } from './ui.js';
 
 /** Hard stop so a pathological page cannot keep the observer busy forever. */
 export const MAX_PASSES = 200;
 
 export function createController(env, options = {}) {
-  const logger = createLogger(options.debug ?? isDebug(env));
+  let settings = loadSettings(env);
+  const logger = createLogger(options.debug ?? settings.debug ?? isDebug(env));
   const states = new Map();
   let observer = null;
   let passes = 0;
   let stopped = false;
+
+  function refreshSettings() {
+    settings = loadSettings(env);
+    return settings;
+  }
 
   function scan() {
     if (stopped) return [];
@@ -24,6 +32,7 @@ export function createController(env, options = {}) {
     const results = [];
     for (const handler of handlers) {
       try {
+        if (!handlerEnabled(settings, handler.meta.id)) continue;
         if (!matchDomain(hostname, handler.meta.domains)) continue;
         const found = handler.detect(env);
         if (!found || found.length === 0) continue;
@@ -43,8 +52,8 @@ export function createController(env, options = {}) {
   const schedule = debounce(scan, options.debounceMs ?? 100);
 
   function start() {
-    if (isDisabled(env)) {
-      logger.info('disabled by kill switch');
+    if (isDisabled(env) || settings.enabled === false) {
+      logger.info('disabled by kill switch or settings');
       return false;
     }
     scan();
@@ -67,12 +76,45 @@ export function createController(env, options = {}) {
     observer = null;
   }
 
-  return { scan, schedule, start, stop, get passes() { return passes; } };
+  return {
+    scan,
+    schedule,
+    start,
+    stop,
+    refreshSettings,
+    get passes() {
+      return passes;
+    },
+    get settings() {
+      return settings;
+    },
+  };
 }
 
+/**
+ * Boot the userscript: controller plus easy settings access (userscript menu
+ * command when granted, Alt+Shift+A, or ?aak_settings=1).
+ */
 export function start(env) {
   try {
-    return createController(env).start();
+    const controller = createController(env);
+    controller.start();
+
+    const open = () => openSettings(env, {
+      onSave: () => {
+        controller.refreshSettings();
+        controller.schedule();
+      },
+    });
+
+    if (typeof window !== 'undefined') window.__AAK_CONTINUED_OPEN_SETTINGS__ = open;
+    env?.window?.GM_registerMenuCommand?.('AAK-Continued settings', open);
+    env?.document?.addEventListener?.('keydown', (event) => {
+      if (event.altKey && event.shiftKey && String(event.key).toLowerCase() === 'a') open();
+    });
+    if (String(env?.location?.search ?? '').includes('aak_settings=1')) open();
+
+    return true;
   } catch {
     return false;
   }
