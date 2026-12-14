@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: legitimate modals (false positive)</title>
+  <style>
+    .modal, .dialog { background: #fff; border: 1px solid #ccc; padding: 1rem; margin: 1rem; }
+    .content { padding: 1rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>Legitimate modals</h1></main>
+  <div id="settings-modal" class="modal dialog" role="dialog" aria-modal="true">Settings</div>
+  <div id="confirm-dialog" class="dialog confirm" role="alertdialog">Delete this item?</div>
+</body>
+</html>

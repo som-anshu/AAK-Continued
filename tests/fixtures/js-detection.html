@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: JavaScript detection</title>
+  <style>
+    .content { padding: 2rem; }
+    .adblock-modal { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.8); color: #fff; z-index: 1000; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>JS detection</h1></main>
+  <script>
+    (function () {
+      var detected = getComputedStyle(document.body).getPropertyValue('--noop') === '' && window.canRunAds === undefined;
+      if (detected) {
+        document.body.dataset.adblock = 'detected';
+        var modal = document.createElement('div');
+        modal.id = 'js-adblock-modal';
+        modal.className = 'adblock-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.textContent = 'Turn off your ad blocker to read this page.';
+        document.body.appendChild(modal);
+        document.body.style.overflow = 'hidden';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: MutationObserver re-insertion</title>
+  <style>
+    .adblock-overlay { position: fixed; inset: 0; z-index: 2147483647; background: #200; color: #fff; }
+    .content { padding: 2rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>MutationObserver defence</h1></main>
+  <script>
+    document.body.style.overflow = 'hidden';
+    function makeOverlay() {
+      var overlay = document.createElement('div');
+      overlay.id = 'mo-overlay';
+      overlay.className = 'adblock-overlay';
+      overlay.setAttribute('data-anti-adblock', 'mutation-observer');
+      overlay.textContent = 'Disable your adblocker';
+      return overlay;
+    }
+    document.body.appendChild(makeOverlay());
+    new MutationObserver(function () {
+      if (!document.getElementById('mo-overlay')) document.body.appendChild(makeOverlay());
+    }).observe(document.body, { childList: true, subtree: true });
+  </script>
+</body>
+</html>

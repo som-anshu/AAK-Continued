@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: delayed overlay</title>
+  <style>
+    .adblock-overlay { position: fixed; inset: 0; z-index: 2147483647; background: #111; color: #fff; }
+    .content { padding: 2rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content">
+    <h1>Delayed obstruction</h1>
+    <p>The page is readable for 1.2 seconds, then the overlay appears.</p>
+  </main>
+  <script>
+    setTimeout(function () {
+      var overlay = document.createElement('div');
+      overlay.id = 'delay-overlay';
+      overlay.className = 'adblock-overlay';
+      overlay.textContent = 'Adblock detected. Disable it to continue.';
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+    }, 1200);
+  </script>
+</body>
+</html>

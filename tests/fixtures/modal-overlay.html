@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: anti-adblock modal</title>
+  <style>
+    .adblocker-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.7); z-index: 999999; }
+    .adblock-modal { background: #fff; color: #000; padding: 2rem; border-radius: 8px; max-width: 420px; }
+    .page { padding: 2rem; }
+  </style>
+</head>
+<body>
+  <div id="page" class="page"><h1>Modal obstruction</h1><p>Page content.</p></div>
+  <div id="adblock-modal" class="adblock-modal adblocker-overlay" role="dialog" aria-modal="true">
+    <div>
+      <h2>Ad blocker detected</h2>
+      <p>Whitelist us or disable your blocker.</p>
+    </div>
+  </div>
+  <script>document.body.style.overflow = 'hidden';</script>
+</body>
+</html>

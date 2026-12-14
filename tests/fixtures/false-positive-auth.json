@@ -1,0 +1,61 @@
+{
+  "name": "false-positive-auth",
+  "url": "https://false-positive-auth.aak.test/",
+  "mechanism": "Authentication and two-factor dialogs that must never be hidden",
+  "antiAdblock": false,
+  "body": {
+    "scrollLocked": false
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "id": "auth-dialog",
+      "class": [
+        "login-dialog"
+      ],
+      "attrs": {
+        "role": "dialog"
+      }
+    },
+    {
+      "tag": "form",
+      "id": "login-form",
+      "class": [
+        "login-form"
+      ],
+      "attrs": {
+        "action": "/login"
+      }
+    },
+    {
+      "tag": "div",
+      "id": "two-factor-modal",
+      "class": [
+        "modal",
+        "two-factor"
+      ],
+      "attrs": {
+        "role": "dialog"
+      }
+    },
+    {
+      "tag": "main",
+      "id": "content",
+      "class": [
+        "content"
+      ],
+      "attrs": {}
+    }
+  ],
+  "expected": {
+    "mitigated": [],
+    "unrelated": [
+      "auth-dialog",
+      "login-form",
+      "two-factor-modal",
+      "content"
+    ],
+    "blockedRequests": []
+  },
+  "purpose": "regression"
+}

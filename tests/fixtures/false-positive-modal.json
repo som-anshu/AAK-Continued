@@ -1,0 +1,52 @@
+{
+  "name": "false-positive-modal",
+  "url": "https://false-positive-modal.aak.test/",
+  "mechanism": "Legitimate settings modal and dialog that must not be hidden",
+  "antiAdblock": false,
+  "body": {
+    "scrollLocked": false
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "id": "settings-modal",
+      "class": [
+        "modal",
+        "dialog"
+      ],
+      "attrs": {
+        "role": "dialog",
+        "aria-modal": "true"
+      }
+    },
+    {
+      "tag": "div",
+      "id": "confirm-dialog",
+      "class": [
+        "dialog",
+        "confirm"
+      ],
+      "attrs": {
+        "role": "alertdialog"
+      }
+    },
+    {
+      "tag": "main",
+      "id": "content",
+      "class": [
+        "content"
+      ],
+      "attrs": {}
+    }
+  ],
+  "expected": {
+    "mitigated": [],
+    "unrelated": [
+      "settings-modal",
+      "confirm-dialog",
+      "content"
+    ],
+    "blockedRequests": []
+  },
+  "purpose": "regression"
+}

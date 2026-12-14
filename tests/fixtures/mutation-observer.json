@@ -1,0 +1,39 @@
+{
+  "name": "mutation-observer",
+  "url": "https://mutation-observer.aak.test/",
+  "mechanism": "Page re-inserts the anti-adblock overlay with a MutationObserver when it is removed",
+  "antiAdblock": true,
+  "body": {
+    "scrollLocked": true
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "id": "mo-overlay",
+      "class": [
+        "adblock-overlay"
+      ],
+      "attrs": {
+        "data-anti-adblock": "mutation-observer"
+      }
+    },
+    {
+      "tag": "main",
+      "id": "content",
+      "class": [
+        "content"
+      ],
+      "attrs": {}
+    }
+  ],
+  "expected": {
+    "mitigated": [
+      "mo-overlay"
+    ],
+    "unrelated": [
+      "content"
+    ],
+    "blockedRequests": []
+  },
+  "purpose": "browser"
+}

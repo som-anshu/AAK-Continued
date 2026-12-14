@@ -1,0 +1,38 @@
+{
+  "name": "delayed-overlay",
+  "url": "https://delayed-overlay.aak.test/",
+  "mechanism": "Overlay injected ~1.2s after load, then scroll lock",
+  "antiAdblock": true,
+  "body": {
+    "scrollLocked": true,
+    "lockedAfterMs": 1200
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "id": "delay-overlay",
+      "class": [
+        "adblock-overlay"
+      ],
+      "attrs": {}
+    },
+    {
+      "tag": "main",
+      "id": "content",
+      "class": [
+        "content"
+      ],
+      "attrs": {}
+    }
+  ],
+  "expected": {
+    "mitigated": [
+      "delay-overlay"
+    ],
+    "unrelated": [
+      "content"
+    ],
+    "blockedRequests": []
+  },
+  "purpose": "browser"
+}

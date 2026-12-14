@@ -1,0 +1,12 @@
+{
+  "name": "repeated-popup",
+  "url": "https://repeated-popup.aak.test/",
+  "mechanism": "Anti-adblock popup re-appears every few seconds",
+  "antiAdblock": true,
+  "body": { "scrollLocked": false, "reappears": 3 },
+  "elements": [
+    { "tag": "div", "id": "repeat-popup", "class": ["adblock-popup", "adblocker-popup"], "attrs": { "role": "alertdialog" } },
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} }
+  ],
+  "expected": { "mitigated": ["repeat-popup"], "unrelated": ["content"], "blockedRequests": [] }
+}

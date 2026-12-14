@@ -1,0 +1,40 @@
+{
+  "name": "spa-dynamic",
+  "url": "https://spa-dynamic.aak.test/",
+  "mechanism": "Single-page app injects the anti-adblock overlay after a pushState navigation",
+  "antiAdblock": true,
+  "body": {
+    "scrollLocked": true,
+    "lockedAfterMs": 800
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "id": "spa-overlay",
+      "class": [
+        "adblock-overlay"
+      ],
+      "attrs": {
+        "data-route": "/article"
+      }
+    },
+    {
+      "tag": "main",
+      "id": "app",
+      "class": [
+        "app"
+      ],
+      "attrs": {}
+    }
+  ],
+  "expected": {
+    "mitigated": [
+      "spa-overlay"
+    ],
+    "unrelated": [
+      "app"
+    ],
+    "blockedRequests": []
+  },
+  "purpose": "browser"
+}

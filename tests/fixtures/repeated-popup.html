@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: repeated popup</title>
+  <style>
+    .adblock-popup { position: fixed; bottom: 1rem; right: 1rem; background: #fff; border: 2px solid #c00; padding: 1rem; z-index: 99999; }
+    .content { padding: 2rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>Repeated popup</h1></main>
+  <script>
+    var count = 0;
+    function show() {
+      count += 1;
+      var popup = document.createElement('div');
+      popup.id = 'repeat-popup';
+      popup.className = 'adblock-popup adblocker-popup';
+      popup.setAttribute('role', 'alertdialog');
+      popup.textContent = 'Please disable your ad blocker (' + count + ')';
+      document.body.appendChild(popup);
+      if (count < 3) setTimeout(show, 2000);
+    }
+    show();
+  </script>
+</body>
+</html>

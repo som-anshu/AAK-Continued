@@ -1,0 +1,20 @@
+{
+  "name": "blockadblock-demo",
+  "url": "https://blockadblock.com/",
+  "mechanism": "The BlockAdBlock demo site itself: our exception must keep its script working",
+  "antiAdblock": false,
+  "body": { "scrollLocked": false },
+  "elements": [
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} },
+    { "tag": "div", "id": "demo", "class": ["demo"], "attrs": {} }
+  ],
+  "requests": [
+    { "url": "https://cdn.blockadblock.com/blockadblock.js", "type": "script", "thirdParty": false }
+  ],
+  "expected": {
+    "mitigated": [],
+    "unrelated": ["content", "demo"],
+    "blockedRequests": [],
+    "allowedRequests": ["https://cdn.blockadblock.com/blockadblock.js"]
+  }
+}

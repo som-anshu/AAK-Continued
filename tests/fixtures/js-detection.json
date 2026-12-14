@@ -1,0 +1,12 @@
+{
+  "name": "js-detection",
+  "url": "https://js-detection.aak.test/",
+  "mechanism": "JavaScript sets a body flag and injects an anti-adblock modal",
+  "antiAdblock": true,
+  "body": { "scrollLocked": true },
+  "elements": [
+    { "tag": "div", "id": "js-adblock-modal", "class": ["adblock-modal"], "attrs": { "role": "dialog" } },
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} }
+  ],
+  "expected": { "mitigated": ["js-adblock-modal"], "unrelated": ["content"], "blockedRequests": [] }
+}

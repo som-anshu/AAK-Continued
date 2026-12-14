@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: basic anti-adblock overlay</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .adblock-overlay { position: fixed; inset: 0; z-index: 2147483647; display: flex;
+      align-items: center; justify-content: center; background: rgba(0,0,0,.85); color: #fff; }
+    .content { padding: 2rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content">
+    <h1>Article</h1>
+    <p>This content should remain readable after mitigation.</p>
+    <button id="continue" class="btn">Continue</button>
+  </main>
+
+  <div id="adblock-overlay" class="adblock-overlay" role="dialog">
+    <p>Please disable your ad blocker to continue.</p>
+  </div>
+  <div id="blockadblock" class="blockadblock"></div>
+
+  <script>
+    document.body.style.overflow = 'hidden';
+    document.getElementById('continue').addEventListener('click', function () {
+      document.getElementById('content').dataset.clicked = 'true';
+    });
+  </script>
+</body>
+</html>

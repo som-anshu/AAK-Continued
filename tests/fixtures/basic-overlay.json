@@ -1,0 +1,22 @@
+{
+  "name": "basic-overlay",
+  "url": "https://basic-overlay.aak.test/",
+  "mechanism": "Full-screen anti-adblock overlay with body scroll lock, shown immediately",
+  "antiAdblock": true,
+  "body": { "scrollLocked": true },
+  "elements": [
+    { "tag": "div", "id": "adblock-overlay", "class": ["adblock-overlay"], "attrs": { "role": "dialog" }, "text": "Please disable your ad blocker to continue." },
+    { "tag": "div", "id": "blockadblock", "class": ["blockadblock"], "attrs": {} },
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} },
+    { "tag": "button", "id": "continue", "class": ["btn"], "attrs": {} }
+  ],
+  "requests": [
+    { "url": "https://cdn.blockadblock.com/blockadblock.js", "type": "script", "thirdParty": true },
+    { "url": "https://cdn.example.com/app.js", "type": "script", "thirdParty": false }
+  ],
+  "expected": {
+    "mitigated": ["adblock-overlay", "blockadblock"],
+    "unrelated": ["content", "continue"],
+    "blockedRequests": ["https://cdn.blockadblock.com/blockadblock.js"]
+  }
+}

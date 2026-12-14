@@ -1,0 +1,14 @@
+{
+  "name": "popup-banner",
+  "url": "https://popup-banner.aak.test/",
+  "mechanism": "Non-modal anti-adblock warning banner and notice",
+  "antiAdblock": true,
+  "body": { "scrollLocked": false },
+  "elements": [
+    { "tag": "div", "id": "warn-banner", "class": ["adblock-warning"], "attrs": {} },
+    { "tag": "div", "id": "notice", "class": ["adblock-notice"], "attrs": {} },
+    { "tag": "div", "id": "banner", "class": ["adblock-banner"], "attrs": {} },
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} }
+  ],
+  "expected": { "mitigated": ["warn-banner", "notice"], "unrelated": ["content"], "blockedRequests": [] }
+}

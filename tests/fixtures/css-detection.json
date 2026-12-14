@@ -1,0 +1,12 @@
+{
+  "name": "css-detection",
+  "url": "https://css-detection.aak.test/",
+  "mechanism": "CSS-based detection reveals an anti-adblock panel when a bait is hidden",
+  "antiAdblock": true,
+  "body": { "scrollLocked": false },
+  "elements": [
+    { "tag": "div", "id": "css-adblock-panel", "class": ["adblock-overlay", "adblock-detected"], "attrs": {} },
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} }
+  ],
+  "expected": { "mitigated": ["css-adblock-panel"], "unrelated": ["content"], "blockedRequests": [] }
+}

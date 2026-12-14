@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: CSS detection</title>
+  <style>
+    .content { padding: 2rem; }
+    #css-adblock-panel { display: none; position: fixed; inset: 0; background: #300; color: #fff; z-index: 99; }
+    /* If the bait is hidden by an ad blocker, this sibling selector reveals the panel. */
+    .ad-bait:empty ~ #css-adblock-panel { display: block; }
+  </style>
+</head>
+<body>
+  <div class="ad-bait"></div>
+  <div id="css-adblock-panel" class="adblock-overlay adblock-detected">Adblock detected via CSS</div>
+  <main id="content" class="content"><h1>CSS detection</h1></main>
+</body>
+</html>

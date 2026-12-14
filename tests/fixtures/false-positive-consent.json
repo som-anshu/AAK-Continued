@@ -1,0 +1,59 @@
+{
+  "name": "false-positive-consent",
+  "url": "https://false-positive-consent.aak.test/",
+  "mechanism": "Cookie consent and GDPR dialogs that must not be treated as anti-adblock",
+  "antiAdblock": false,
+  "body": {
+    "scrollLocked": false
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "id": "cookie-consent",
+      "class": [
+        "consent-banner"
+      ],
+      "attrs": {
+        "role": "dialog"
+      }
+    },
+    {
+      "tag": "div",
+      "id": "gdpr-modal",
+      "class": [
+        "modal",
+        "gdpr"
+      ],
+      "attrs": {
+        "role": "dialog"
+      }
+    },
+    {
+      "tag": "button",
+      "id": "accept",
+      "class": [
+        "btn"
+      ],
+      "attrs": {}
+    },
+    {
+      "tag": "main",
+      "id": "content",
+      "class": [
+        "content"
+      ],
+      "attrs": {}
+    }
+  ],
+  "expected": {
+    "mitigated": [],
+    "unrelated": [
+      "cookie-consent",
+      "gdpr-modal",
+      "accept",
+      "content"
+    ],
+    "blockedRequests": []
+  },
+  "purpose": "regression"
+}

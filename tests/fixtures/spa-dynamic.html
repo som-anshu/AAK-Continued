@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: SPA dynamic injection</title>
+  <style>
+    .app { padding: 2rem; }
+    .adblock-overlay { position: fixed; inset: 0; z-index: 2147483647; background: #123; color: #fff; }
+  </style>
+</head>
+<body>
+  <main id="app" class="app"><h1>SPA</h1><a href="#/article" id="nav">Open article</a></main>
+  <script>
+    document.getElementById('nav').addEventListener('click', function (event) {
+      event.preventDefault();
+      history.pushState({}, '', '#/article');
+      setTimeout(function () {
+        var overlay = document.createElement('div');
+        overlay.id = 'spa-overlay';
+        overlay.className = 'adblock-overlay';
+        overlay.dataset.route = '/article';
+        overlay.textContent = 'Adblocker detected on this route';
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+      }, 800);
+    });
+  </script>
+</body>
+</html>

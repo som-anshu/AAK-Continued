@@ -1,0 +1,18 @@
+{
+  "name": "bait-element",
+  "url": "https://bait-element.aak.test/",
+  "mechanism": "Detects a blocked bait element (.adsbox with zero height) and raises an overlay",
+  "antiAdblock": true,
+  "body": { "scrollLocked": false },
+  "elements": [
+    { "tag": "div", "id": "adsbox", "class": ["adsbox"], "attrs": { "style": "height:0" } },
+    { "tag": "div", "id": "bait-overlay", "class": ["adblock-overlay"], "attrs": {} },
+    { "tag": "main", "id": "content", "class": ["content"], "attrs": {} }
+  ],
+  "expected": {
+    "mitigated": ["bait-overlay"],
+    "unrelated": ["content"],
+    "blockedRequests": [],
+    "limitations": "The bait check itself is not prevented; only the resulting overlay is mitigated."
+  }
+}

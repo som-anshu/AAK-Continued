@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: video player interruption</title>
+  <style>
+    .player { position: relative; width: 640px; max-width: 100%; background: #000; }
+    .player video { width: 100%; display: block; }
+    .video-adblock-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.85); color: #fff; display: grid; place-items: center; }
+    .player-adblock-warning { background: #600; color: #fff; padding: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Video interruption</h1>
+  <div id="player" class="player">
+    <video id="video" class="video" controls></video>
+    <div id="player-overlay" class="video-adblock-overlay">Playback blocked: ad blocker detected</div>
+  </div>
+  <div id="player-warning" class="player-adblock-warning">Disable your ad blocker to watch.</div>
+</body>
+</html>

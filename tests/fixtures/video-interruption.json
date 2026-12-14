@@ -1,0 +1,14 @@
+{
+  "name": "video-interruption",
+  "url": "https://video-interruption.aak.test/",
+  "mechanism": "Playback is covered by an anti-adblock player overlay and warning",
+  "antiAdblock": true,
+  "body": { "scrollLocked": false },
+  "elements": [
+    { "tag": "div", "id": "player-overlay", "class": ["video-adblock-overlay"], "attrs": {} },
+    { "tag": "div", "id": "player-warning", "class": ["player-adblock-warning"], "attrs": {} },
+    { "tag": "div", "id": "player", "class": ["player"], "attrs": {} },
+    { "tag": "video", "id": "video", "class": ["video"], "attrs": { "controls": "" } }
+  ],
+  "expected": { "mitigated": ["player-overlay", "player-warning"], "unrelated": ["player", "video"], "blockedRequests": [] }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: cookie consent (false positive)</title>
+  <style>
+    .consent-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #eee; padding: 1rem; }
+    .modal { border: 1px solid #999; padding: 1rem; margin: 1rem; }
+    .content { padding: 1rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>Consent dialogs</h1></main>
+  <div id="cookie-consent" class="consent-banner" role="dialog">
+    We use cookies. <button id="accept" class="btn">Accept</button>
+  </div>
+  <div id="gdpr-modal" class="modal gdpr" role="dialog">Privacy choices</div>
+</body>
+</html>

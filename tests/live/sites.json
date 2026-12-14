@@ -1,0 +1,24 @@
+{
+  "sites": [
+    {
+      "domain": "blockadblock.com",
+      "url": "https://blockadblock.com/",
+      "mechanism": "Official BlockAdBlock demo page (a public anti-adblock test harness)",
+      "expected": "Demo stays usable; our self-exception keeps the library script working there",
+      "lastVerified": null,
+      "ruleIds": ["network-blockadblock-exception-001"],
+      "status": "NOT TESTED",
+      "limitations": "Needs a real Firefox session to observe anti-adblock behavior; not verified in this environment."
+    },
+    {
+      "domain": "antiblock.org",
+      "url": "https://antiblock.org/?p=v3&demo",
+      "mechanism": "Official antiblock.org demo page",
+      "expected": "Demo page loads; overlay behavior recorded manually",
+      "lastVerified": null,
+      "ruleIds": [],
+      "status": "NOT TESTED",
+      "limitations": "No public rule has been verified against this page yet."
+    }
+  ]
+}

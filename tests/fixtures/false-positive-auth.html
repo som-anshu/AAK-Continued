@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: authentication dialogs (false positive)</title>
+  <style>
+    .login-dialog, .modal { border: 1px solid #999; padding: 1rem; margin: 1rem; }
+    .content { padding: 1rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>Authentication</h1></main>
+  <div id="auth-dialog" class="login-dialog" role="dialog">
+    <form id="login-form" class="login-form" action="/login" method="post">
+      <label>Password <input type="password" name="password"></label>
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+  <div id="two-factor-modal" class="modal two-factor" role="dialog">Enter your 2FA code</div>
+</body>
+</html>

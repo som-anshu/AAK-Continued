@@ -1,0 +1,12 @@
+{
+  "name": "modal-overlay",
+  "url": "https://modal-overlay.aak.test/",
+  "mechanism": "Centered anti-adblock modal with backdrop and id/class variants",
+  "antiAdblock": true,
+  "body": { "scrollLocked": true },
+  "elements": [
+    { "tag": "div", "id": "adblock-modal", "class": ["adblock-modal", "adblocker-overlay"], "attrs": { "role": "dialog", "aria-modal": "true" } },
+    { "tag": "div", "id": "page", "class": ["page"], "attrs": {} }
+  ],
+  "expected": { "mitigated": ["adblock-modal"], "unrelated": ["page"], "blockedRequests": [] }
+}

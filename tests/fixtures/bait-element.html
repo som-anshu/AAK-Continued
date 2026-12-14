@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: bait element detection</title>
+  <style>
+    .adblock-overlay { position: fixed; inset: 0; z-index: 2147483647; background: #222; color: #fff; }
+    .content { padding: 2rem; }
+  </style>
+</head>
+<body>
+  <main id="content" class="content"><h1>Bait detection</h1></main>
+  <div id="adsbox" class="adsbox" style="height:0"></div>
+  <script>
+    // Anti-adblock scripts commonly measure a bait element's dimensions.
+    window.addEventListener('load', function () {
+      var bait = document.getElementById('adsbox');
+      if (bait.offsetHeight === 0) {
+        var overlay = document.createElement('div');
+        overlay.id = 'bait-overlay';
+        overlay.className = 'adblock-overlay';
+        overlay.textContent = 'We noticed you are using an ad blocker.';
+        document.body.appendChild(overlay);
+      }
+    });
+  </script>
+</body>
+</html>
