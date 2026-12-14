@@ -24,9 +24,10 @@ test('every filter file referenced by the page exists', async () => {
   }
 });
 
-test('install page uses one-click subscribe links', () => {
-  assert.ok(html.includes('subscribe.adblockplus.org'));
+test('install page uses local abp: subscribe links, not a remote subscribe host', () => {
+  assert.ok(html.includes('abp:subscribe?location='));
   assert.ok(html.includes("encodeURIComponent(urlFor(list))"));
+  assert.ok(!html.includes('subscribe.adblockplus.org'));
 });
 
 test('install page has no remote scripts, styles or network calls', () => {

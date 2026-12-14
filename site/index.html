@@ -81,7 +81,7 @@
       <div class="step"><span class="num">1</span><h2 id="step1">Add filters to uBlock Origin</h2></div>
       <p class="lead">Pick the lists you want (the recommended ones are already selected), then click <strong>Add to uBO</strong>.</p>
       <div id="lists"></div>
-      <p class="note"><strong>How "Add to uBO" works:</strong> it copies the list URL. In uBlock Origin open <strong>Dashboard → Filter lists → Import…</strong>, paste it (one URL per line), then click <strong>Apply changes</strong>. Left-clicking a subscribe link only works in some setups; if you prefer it, right-click the <em>Subscribe link</em> and choose <em>uBlock Origin → Subscribe to filter list</em>.</p>
+      <p class="note"><strong>How "Add to uBO" works:</strong> it copies the list URL. In uBlock Origin open <strong>Dashboard → Filter lists → Import…</strong>, paste it (one URL per line), then click <strong>Apply changes</strong>. The <em>Subscribe link</em> uses the local <code>abp:subscribe</code> form (no website needed): right-click it and choose <em>uBlock Origin → Subscribe to filter list</em>. If your browser cannot open it, use the Import path above.</p>
       <p class="note"><strong>Also recommended:</strong> enable <em>uBlock filters - Annoyances</em> in uBlock Origin. It ships with the extension and complements these lists.</p>
     </section>
 
@@ -188,7 +188,9 @@
       function urlFor(list) { return BASE + list.file; }
 
       function subscribeUrl(list) {
-        return 'https://subscribe.adblockplus.org/?location=' + encodeURIComponent(urlFor(list)) +
+        // abp: is handled locally by the ad blocker; the remote subscribe
+        // host may be unreachable and is not required.
+        return 'abp:subscribe?location=' + encodeURIComponent(urlFor(list)) +
           '&title=' + encodeURIComponent('AAK-Continued ' + list.title);
       }
 

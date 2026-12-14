@@ -3,6 +3,14 @@
 All notable changes to AAK-Continued are documented here. The format follows
 Keep a Changelog and the project uses Semantic Versioning.
 
+## [0.1.4] - 2026-12-14
+
+### Fixed
+
+- Subscribe links no longer point at `subscribe.adblockplus.org` (which may be
+  unreachable). They now use the local `abp:subscribe` form handled by the ad
+  blocker, with the copy/import path as the reliable fallback.
+
 ## [0.1.3] - 2026-12-14
 
 ### Fixed
