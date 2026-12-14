@@ -46,16 +46,16 @@ Stable lists (once the project is published to GitHub Pages):
 
 | List | Subscription URL |
 | --- | --- |
-| Anti-Adblock (recommended) | `https://aak-continued.github.io/AAK-Continued/filters/anti-adblock.txt` |
-| Anti-Adblock Overlays | `https://aak-continued.github.io/AAK-Continued/filters/anti-adblock-overlays.txt` |
-| Anti-Adblock Popups | `https://aak-continued.github.io/AAK-Continued/filters/anti-adblock-popups.txt` |
-| Video Player | `https://aak-continued.github.io/AAK-Continued/filters/video-player.txt` |
-| Core | `https://aak-continued.github.io/AAK-Continued/filters/core.txt` |
-| Cosmetic hardening | `https://aak-continued.github.io/AAK-Continued/filters/cosmetic.txt` |
+| Anti-Adblock (recommended) | `https://som-anshu.github.io/AAK-Continued/filters/anti-adblock.txt` |
+| Anti-Adblock Overlays | `https://som-anshu.github.io/AAK-Continued/filters/anti-adblock-overlays.txt` |
+| Anti-Adblock Popups | `https://som-anshu.github.io/AAK-Continued/filters/anti-adblock-popups.txt` |
+| Video Player | `https://som-anshu.github.io/AAK-Continued/filters/video-player.txt` |
+| Core | `https://som-anshu.github.io/AAK-Continued/filters/core.txt` |
+| Cosmetic hardening | `https://som-anshu.github.io/AAK-Continued/filters/cosmetic.txt` |
 
 Experimental (never subscribe unless you are testing):
 
-`https://aak-continued.github.io/AAK-Continued/filters/experimental.txt`
+`https://som-anshu.github.io/AAK-Continued/filters/experimental.txt`
 
 Until the project is hosted, import the files from `filters/` directly with
 uBlock Origin's **Import from file** feature.

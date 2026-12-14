@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         AAK-Continued
-// @namespace    https://github.com/AAK-Continued/AAK-Continued
+// @namespace    https://github.com/som-anshu/AAK-Continued
 // @version      0.1.0
 // @description  Optional compatibility layer for anti-adblock cases declarative filters cannot handle
 // @author       AAK-Continued contributors

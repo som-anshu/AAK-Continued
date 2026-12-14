@@ -17,7 +17,7 @@ import { ROOT, loadBundlerSources, loadFixtureNames, loadPackage, loadRegistry, 
 
 const USERSCRIPT_HEADER = `// ==UserScript==
 // @name         AAK-Continued
-// @namespace    https://github.com/AAK-Continued/AAK-Continued
+// @namespace    https://github.com/som-anshu/AAK-Continued
 // @version      {version}
 // @description  Optional compatibility layer for anti-adblock cases declarative filters cannot handle
 // @author       AAK-Continued contributors

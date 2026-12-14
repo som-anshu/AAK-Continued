@@ -51,7 +51,7 @@ export async function loadBundlerSources() {
 export function listMeta(pkg) {
   return {
     version: pkg.version,
-    homepage: 'https://github.com/AAK-Continued/AAK-Continued',
+    homepage: 'https://github.com/som-anshu/AAK-Continued',
     license: 'GPL-3.0-only (code) / CC BY-SA 4.0 (adapted filter rules)',
   };
 }
