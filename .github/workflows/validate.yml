@@ -1,0 +1,27 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generated files are up to date
+        run: node scripts/build.js --check
+      - name: Validate registry, syntax and stable/experimental separation
+        run: node scripts/validate.js
+      - name: Detect duplicate rules
+        run: node scripts/deduplicate.js --strict
+      - name: Unit, integration and regression tests
+        run: node --test tests/unit tests/integration tests/regression

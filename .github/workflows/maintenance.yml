@@ -1,0 +1,44 @@
+name: Maintenance
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.js --check
+      - run: node scripts/validate.js
+      - run: node --test tests/unit tests/integration tests/regression
+
+  upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check historical source availability
+        run: |
+          for url in \
+            https://github.com/reek/anti-adblock-killer \
+            https://github.com/bogachenkove/fuckfuckadblock \
+            https://github.com/NanoAdblocker/NanoCore; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -m 20 "$url")
+            echo "$code $url"
+          done
+      - name: Fetch current upstream lists
+        run: |
+          git clone --depth 1 https://github.com/uBlockOrigin/uAssets.git /tmp/uAssets
+          curl -sSL -m 60 -o /tmp/easyprivacy.txt https://easylist.to/easylist/easyprivacy.txt
+      - name: Overlap report (never auto-imports)
+        run: node scripts/check-overlap.js /tmp/uAssets/filters/*.txt /tmp/easyprivacy.txt
