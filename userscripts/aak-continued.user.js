@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         AAK-Continued
 // @namespace    https://github.com/som-anshu/AAK-Continued
-// @version      0.1.0
+// @version      0.1.1
 // @description  Optional compatibility layer for anti-adblock cases declarative filters cannot handle
 // @author       AAK-Continued contributors
 // @license      GPL-3.0-only
 // @match        *://*/*
+// @updateURL    https://raw.githubusercontent.com/som-anshu/AAK-Continued/main/userscripts/aak-continued.user.js
+// @downloadURL  https://raw.githubusercontent.com/som-anshu/AAK-Continued/main/userscripts/aak-continued.user.js
 // @run-at       document-end
 // @grant        GM_getValue
 // @grant        GM_setValue

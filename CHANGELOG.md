@@ -3,6 +3,21 @@
 All notable changes to AAK-Continued are documented here. The format follows
 Keep a Changelog and the project uses Semantic Versioning.
 
+## [0.1.1] - 2026-12-14
+
+### Added
+
+- Opt-in bait-element handler that keeps known bait containers measurable, plus
+  `research/DETECTION_METHODS.md` documenting each detection class and its
+  mitigation status.
+- `@updateURL`/`@downloadURL` in the userscript so Violentmonkey/Tampermonkey can
+  auto-update it.
+
+### Changed
+
+- Install helper page recommends enabling uBO's own *uBlock filters -
+  Annoyances* as a companion.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
@@ -18,9 +33,6 @@ Keep a Changelog and the project uses Semantic Versioning.
 - Userscript settings panel (menu command, `Alt+Shift+A`, or
   `?aak_settings=1`) with per-handler toggles, debug mode and persisted
   GM/local storage.
-- Opt-in bait-element handler that keeps known bait containers measurable, plus
-  `research/DETECTION_METHODS.md` documenting each detection class and its
-  mitigation status.
 - Static install helper page (`site/index.html`) with subscribe links,
   per-list copy buttons, a "your setup" URL box and locally stored preferences.
 - Zero-dependency test suite: parser, validator, deduplicator, generator,

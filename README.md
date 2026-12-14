@@ -101,7 +101,7 @@ Optional browser tests (userscript only): install Playwright and Firefox, then
 
 ## Verification status
 
-- 88 tests: 87 pass, 0 fail, 1 skipped (the Playwright Firefox test, because
+- 90 tests: 89 pass, 0 fail, 1 skipped (the Playwright Firefox test, because
   Playwright is not installed).
 - Rules are verified against controlled HTML fixtures, not live websites.
 - uBlock Origin is not loaded in the automated tests; filter behavior is
